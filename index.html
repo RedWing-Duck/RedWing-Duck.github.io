@@ -226,6 +226,23 @@
   .window-fig .wf-note strong{color:var(--ink)}
   .window-fig figcaption{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:.82rem;color:var(--ink-3);line-height:1.55}
 
+  /* research deep-dive toggles: headline stays out, figure + glossary tucked away */
+  .deep-toggle{margin:28px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--bg-raise);overflow:hidden;grid-column:1/-1}
+  .deep-toggle>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 22px;min-height:56px;background:var(--bg-raise)}
+  .deep-toggle>summary::-webkit-details-marker{display:none}
+  .deep-toggle>summary:hover{background:var(--bg-soft)}
+  .deep-toggle>summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .deep-toggle .dt-label{font-family:var(--serif);font-weight:700;font-size:1.05rem;line-height:1.3;color:var(--ink)}
+  .deep-toggle .dt-hint{font-size:.86rem;color:var(--ink-3);flex:1 1 220px;line-height:1.45}
+  .deep-toggle .dt-action{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--accent-ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--bg-soft);white-space:nowrap}
+  .deep-toggle .dt-action::before{content:"Show "}
+  .deep-toggle[open] .dt-action::before{content:"Hide "}
+  .deep-toggle .dt-chevron{font-size:1rem;color:var(--accent-ink);transition:transform .18s ease}
+  .deep-toggle[open] .dt-chevron{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .deep-toggle .dt-chevron{transition:none} }
+  .deep-toggle .window-fig{margin:0;border:0;border-top:1px solid var(--line-soft);border-radius:0}
+  .galaxy-headline-stats{display:flex;flex-wrap:wrap;gap:22px 30px;margin:20px 0 4px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
   /* galaxy future-focus panels */
   .galaxy-intro{margin-bottom:8px}
   .galaxy-intro h3{font-family:var(--serif);font-size:clamp(1.45rem,3.6vw,1.95rem);font-weight:700;line-height:1.2;margin:0 0 6px}
@@ -495,7 +512,7 @@
       <div>
         <h3>Mapping when a sensor fails: failure sets for Kalman filters</h3>
         <p class="sub">THESIS · ZENODO · OCT 2026 · 95 PAGES</p>
-        <p>A Kalman filter is only as good as its model of the world. When the real system drifts from that model, the filter’s error doesn’t grow smoothly: it fails inside <strong>specific, classifiable regions</strong> of the parameter space. My thesis derives a precision-gated equation for scalar, stationary, linear Ornstein–Uhlenbeck filters under a fixed error-variance tolerance, and classifies exactly where the failure set (the set of parameters where the loss exceeds the limit, <em>F = {θ : L(θ) &gt; L<sub>max</sub>}</em>) takes each of four shapes. The rarest of them - the <strong>bounded window</strong>, which the optimal filter produces only for correlated noise at matched variance - gets its own figure below, equation and sweep side by side, with the precision version (§6.1) underneath it for contrast.</p>
+        <p>A Kalman filter is only as good as its model of the world. When the real system drifts from that model, the filter’s error doesn’t grow smoothly: it fails inside <strong>specific, classifiable regions</strong> of the parameter space. My thesis derives a precision-gated equation for scalar, stationary, linear Ornstein–Uhlenbeck filters under a fixed error-variance tolerance, and classifies exactly where the failure set (the set of parameters where the loss exceeds the limit, <em>F = {θ : L(θ) &gt; L<sub>max</sub>}</em>) takes each of four shapes. The rarest of them - the <strong>bounded window</strong>, which the optimal filter produces only for correlated noise at matched variance - gets its own figure behind the toggle below, equation and sweep side by side, with the precision version (§6.1) underneath it for contrast.</p>
         <p>The work went through <strong>182 validation checks</strong> - 37 failed on the first pass and were diagnosed rather than buried, and 23 of 24 re-checks passed. The verification repository is public, because a claim about failure should itself be checkable.</p>
         <div class="stat-row">
           <div class="stat"><div class="n">95</div><div class="l">pages</div></div>
@@ -509,6 +526,8 @@
           <a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener">Read it on Zenodo →</a>
         </div>
       </div>
+      <details class="deep-toggle">
+        <summary><span class="dt-label">The bounded-window figure &amp; symbol glossary</span><span class="dt-hint">§6.2 and §6.1 in full — equations taken apart, every symbol defined, and both sweeps plotted.</span><span class="dt-action">figure &amp; glossary</span><span class="dt-chevron" aria-hidden="true">▾</span></summary>
       <figure class="window-fig" aria-labelledby="wf-title">
         <p class="wf-kicker">Thesis figure · §6.2 · Proposition 6.10 &amp; Counterexample 6.11</p>
         <h4 id="wf-title">The bounded failure window: correlated noise, swept</h4>
@@ -636,16 +655,25 @@
         <p class="wf-note"><strong>The other three shapes</strong> - threshold, two rays, and mixed - appear along other sweeps (precision, sampling interval, process noise), and knowing which shape you are in tells you whether nudging a parameter fixes the filter or walks you straight back into failure. The window is the exception that makes the classification interesting.</p>
         <figcaption>Both panels are drawn from the thesis’s own equations. §6.2 panel: λ = Σ = v = 1 with tolerance R² = 0.40 under the peak Pmax = 0.50, giving the window (τ−, τ+) ≈ (0.15, 6.9). §6.1 panel: the thesis’s worked example λ = 1, Σ = 0.01, Π = 1, plotted as P/F with R² = 0.0075. Same physical change - narrowing the noise bandwidth - under two normalisations: “The normalisation is a modelling choice, and it changes the topology.” (§6.2)</figcaption>
       </figure>
+      </details>
     </article>
 
     <div class="galaxy-intro reveal">
       <h3>Galaxy rotation: where this goes next</h3>
       <p class="sub">FINAL-DRAFT-3 · NOV 24, 2026 · 72 PAGES · 138 TESTS · NOW THE QUESTION SHARPENS</p>
       <p>Galaxy rotation curves are where gravity theories go to be humbled. What carried over from my Kalman work wasn’t the Kalman gain topology itself: it was the methodology. <strong>Picking an equation apart term by term, sweeping its variables across their ranges, and checking the mapping graphs</strong> to see where the behavior holds, where it bends, and where it breaks. Applied to rotation curves, that method froze the constants and tested on <strong>17 LITTLE THINGS dwarf galaxies outside the SPARC sample</strong> the parameters came from: <strong>χ²/pt 23.9 against MOND’s 26.6</strong> out-of-sample — a ratio of 0.90, below one in 94% of resamples, with the caveats stated in the paper itself (the held-out test was not blind, and removing NGC 5055 reverses the SPARC comparison).</p>
-      <p>The study itself is on hold while I digest those findings. But the next round of work has a clear shape now, and it is a fork. <strong>Down one branch, the flat curve is a cloud: an extended halo of dark matter around every galaxy, described by a halo equation. Down the other, there is no cloud — instead a new acceleration scale, a<sub>0</sub>, changes the equation of gravity itself, and teleparallel geometry changes the picture underneath it.</strong> The two panels below are those two branches, built the same way as the thesis figure above: the equation taken apart on one side, the graph it produces on the other.</p>
+      <p>The study itself is on hold while I digest those findings. But the next round of work has a clear shape now, and it is a fork. <strong>Down one branch, the flat curve is a cloud: an extended halo of dark matter around every galaxy, described by a halo equation. Down the other, there is no cloud — instead a new acceleration scale, a<sub>0</sub>, changes the equation of gravity itself, and teleparallel geometry changes the picture underneath it.</strong> The two panels behind the toggles below are those two branches, built the same way as the thesis figure above: the equation taken apart on one side, the graph it produces on the other.</p>
+      <div class="galaxy-headline-stats" aria-label="Galaxy rotation headline results">
+        <div class="stat"><div class="n">23.9 vs 26.6</div><div class="l">χ²/pt out-of-sample — this method vs MOND</div></div>
+        <div class="stat"><div class="n">17</div><div class="l">LITTLE THINGS dwarfs, outside the SPARC sample</div></div>
+        <div class="stat"><div class="n">0.90</div><div class="l">χ² ratio — below one in 94% of resamples</div></div>
+        <div class="stat"><div class="n">138</div><div class="l">tests in Final-Draft-3 · 72 pages</div></div>
+      </div>
     </div>
 
-    <figure class="window-fig reveal" aria-labelledby="dm-title">
+    <details class="deep-toggle reveal">
+      <summary><span class="dt-label">Branch one — the dark-matter cloud, in full</span><span class="dt-hint">The NFW halo equation taken apart, every symbol defined, and the rotation curve it produces.</span><span class="dt-action">figure &amp; glossary</span><span class="dt-chevron" aria-hidden="true">▾</span></summary>
+    <figure class="window-fig" aria-labelledby="dm-title">
       <p class="wf-kicker">Future focus · Branch one · The standard picture</p>
       <h4 id="dm-title">The dark-matter cloud: the halo the curve demands</h4>
       <p class="wf-sub">Stars and gas alone cannot hold a galaxy’s outer edge at speed. Add up everything visible and the predicted curve peaks, then falls away. The observed curve does not fall. The standard fix is a <strong>cloud</strong>: a vast, roughly spherical halo of dark matter the galaxy sits inside, whose gravity supplies exactly the missing pull. The equation below is that fix, written as a budget — and the shaded area in the graph is the cloud itself, the part of the rotation no visible matter accounts for.</p>
@@ -710,8 +738,11 @@
       </div>
       <figcaption>Schematic decomposition, drawn from the two equations above — the curve shapes are the standard ones the halo model produces, not a fit to one named galaxy. The research question is in the profile: NFW’s central cusp against the cored profiles many dwarf rotation curves prefer is a real, testable disagreement, and it is where the cloud equation either earns its keep or doesn’t.</figcaption>
     </figure>
+    </details>
 
-    <figure class="window-fig reveal" aria-labelledby="a0-title">
+    <details class="deep-toggle reveal">
+      <summary><span class="dt-label">Branch two — a₀ &amp; teleparallel geometry, in full</span><span class="dt-hint">The a₀ equation taken apart, every symbol defined, the acceleration plot, and curvature vs torsion side by side.</span><span class="dt-action">figure &amp; glossary</span><span class="dt-chevron" aria-hidden="true">▾</span></summary>
+    <figure class="window-fig" aria-labelledby="a0-title">
       <p class="wf-kicker">Future focus · Branch two · The alternative</p>
       <h4 id="a0-title">a<sub>0</sub>: the scale that rewrites the equation — and the geometry under it</h4>
       <p class="wf-sub">The other branch adds no cloud at all. It says the discrepancy appears exactly where acceleration drops below one particular value — <strong>a<sub>0</sub> ≈ 1.2 × 10<sup>−10</sup> m/s²</strong>, roughly a ten-billionth of Earth’s gravity — and that below that scale the law itself changes. Above a<sub>0</sub>, Newton works untouched, which is why the Solar System never noticed. Below it, gravity stops fading the way Newton says it should. That single constant flattens rotation curves with no halo to fit — and the teleparallel telling of the story changes not just the equation but the geometry gravity is made of.</p>
@@ -807,6 +838,7 @@
       </div>
       <figcaption>The acceleration plot is schematic, drawn from the μ(a/a<sub>0</sub>) relation with a<sub>0</sub> = 1.2 × 10<sup>−10</sup> m/s² — the value reported across the MOND literature, not a fit of mine. The method article from the completed study is still the record of how the testing was done: <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener">how the galaxy-rotation tests were run, on X →</a></figcaption>
     </figure>
+    </details>
   </section>
 
   <!-- PROJECTS -->
