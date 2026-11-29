@@ -336,6 +336,23 @@
   .link-grid .lg-handle{font-family:var(--mono);font-size:.8rem;color:var(--midnight-ink-2);display:block}
   .link-grid .go{margin-left:auto;color:var(--accent);font-weight:700}
   @media (prefers-color-scheme: light){ .link-grid .go{color:#ffd9a0} }
+
+  /* find-me toggles: three full-width buttons, links tucked inside */
+  .find-toggle{border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(255,255,255,.04);overflow:hidden;margin-bottom:12px}
+  .find-toggle:last-of-type{margin-bottom:0}
+  .find-toggle>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;min-height:56px;color:var(--midnight-ink)}
+  .find-toggle>summary::-webkit-details-marker{display:none}
+  .find-toggle>summary:hover{background:rgba(255,255,255,.09)}
+  .find-toggle>summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .find-toggle .ft-label{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.3}
+  .find-toggle .ft-hint{font-size:.88rem;color:var(--midnight-ink-2);flex:1 1 200px;line-height:1.45}
+  .find-toggle .ft-action{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#ffd9a0;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.06);white-space:nowrap}
+  .find-toggle .ft-action::before{content:"Show "}
+  .find-toggle[open] .ft-action::before{content:"Hide "}
+  .find-toggle .ft-chevron{font-size:1rem;color:#ffd9a0;transition:transform .18s ease}
+  .find-toggle[open] .ft-chevron{transform:rotate(180deg)}
+  @media (prefers-reduced-motion: reduce){ .find-toggle .ft-chevron{transition:none} }
+  .find-toggle .link-grid{padding:2px 16px 16px}
   footer{padding:28px 0 44px;color:var(--ink-3);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 22px}
   footer .mono{font-family:var(--mono);font-size:.78rem}
 
@@ -443,24 +460,24 @@
         <p class="asof">Snapshot · late November 2026</p>
         <ul class="now-list">
           <li>
-            <span class="tag live">On hold: digesting</span>
+            <span class="tag live">Parked, by choice</span>
             <span class="t">Galaxy rotation - Final-Draft-3</span>
-            <span class="d">72 pages, 138 tests - and the study is on hold while I digest the findings. The next round has its shape: the dark-matter cloud equation against the teleparallel, a₀ alternative. Both branches are laid out in the research section below.</span>
+            <span class="d">Final-Draft-3 is done: 72 pages, 138 tests, and the results stand as published. I'm not rushing the next round. When I pick it back up, the question is already set: the dark-matter cloud equation against the teleparallel, a₀ alternative. Both branches are laid out in the research section below.</span>
           </li>
           <li>
-            <span class="tag live">Outreach open</span>
+            <span class="tag live">Outreach, my move</span>
             <span class="t">Kalman failure-set thesis</span>
-            <span class="d">Follow-ups sent Nov 26 to the researchers whose work it builds on. Lemma 7.6a is the crux: that’s the piece I most want independently verified.</span>
+            <span class="d">Follow-ups went out Nov 26 to the researchers whose work this builds on. Lemma 7.6a is the crux, and I sent it to the people best placed to break it. That's what it's for.</span>
           </li>
           <li>
-            <span class="tag writing">In development</span>
+            <span class="tag writing">Where my hours go</span>
             <span class="t">EQtxt - Phase 3</span>
-            <span class="d">The math-first word processor. Phases 1–2 done; round-trip editing is the current work.</span>
+            <span class="d">Phase 3 of the math-first word processor. Phases 1–2 are done. Round-trip editing is the piece I chose to build next.</span>
           </li>
           <li>
             <span class="tag writing">Founding</span>
             <span class="t">Retroment Gaming</span>
-            <span class="d">My indie game &amp; software company - offline-first, sharable games where the algorithm is the asset.</span>
+            <span class="d">My indie game &amp; software company: offline-first, sharable games where the algorithm is the asset. Small on purpose, built in the open.</span>
           </li>
         </ul>
       </aside>
@@ -524,6 +541,10 @@
           <button class="copy-btn" id="copyDoi" type="button">Copy DOI</button>
           <span class="copy-note" id="copyNote" role="status" aria-live="polite"></span>
           <a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener">Read it on Zenodo →</a>
+        </div>
+        <div class="doi-row">
+          <a class="doi" href="https://orcid.org/0009-0005-9420-8930" target="_blank" rel="noopener" style="text-decoration:none">ORCID iD: 0009-0005-9420-8930</a>
+          <a href="https://orcid.org/0009-0005-9420-8930" target="_blank" rel="noopener">View ORCID record →</a>
         </div>
       </div>
       <details class="deep-toggle">
@@ -934,8 +955,8 @@
         </li>
         <li class="reveal">
           <span class="when">SAVE 03 · NOW</span>
-          <div class="role">Pivoting to software engineering</div>
-          <p>Building toward junior developer / software engineering roles on the strength of the research code, shell scripting, GitHub Actions CI work, and Discord bots - with completed PowerShell coursework behind it. The portfolio is the papers’ verification code: real, public, and reproducible.</p>
+          <div class="role">The move to software engineering</div>
+          <p>Eleven years of IT support taught me where systems fail. I'm choosing to spend the next stretch building them instead. This isn't a start from zero: the research code, shell scripting, GitHub Actions CI work, and Twitch streaming and live monitoring are already mine and already public. The portfolio is the papers' verification code: real, public, and reproducible.</p>
         </li>
       </ol>
       <div>
@@ -945,7 +966,7 @@
         </div>
         <div class="side-block reveal">
           <h3>Working toolkit</h3>
-          <div class="chips" style="margin:0"><span class="chip">Python simulation</span><span class="chip">Shell scripting</span><span class="chip">PowerShell</span><span class="chip">GitHub Actions CI</span><span class="chip">Discord bots</span><span class="chip">macOS support</span><span class="chip">Knowledge-base writing</span></div>
+          <div class="chips" style="margin:0"><span class="chip">Python simulation</span><span class="chip">Shell scripting</span><span class="chip">PowerShell</span><span class="chip">GitHub Actions CI</span><span class="chip">Twitch streaming &amp; live monitoring</span><span class="chip">macOS support</span><span class="chip">Knowledge-base writing</span></div>
         </div>
         <div class="side-block reveal">
           <h3>Current interests</h3>
@@ -961,25 +982,39 @@
     </div>
   </section>
 
+  <!-- CONNECT -->
+  <div class="connect" id="connect">
+    <h2>Find me online</h2>
+    <p>I’d rather chime in once I’ve thought something through than be the center of attention. Come argue with me.</p>
+    <details class="find-toggle">
+      <summary><span class="ft-label">Social</span><span class="ft-hint">X, Threads &amp; Instagram - where I post and reply.</span><span class="ft-action">links</span><span class="ft-chevron" aria-hidden="true">▾</span></summary>
+      <div class="link-grid">
+        <a href="https://x.com/RedWingedDuck" target="_blank" rel="noopener"><span><span class="lg-name">X</span><span class="lg-handle">@RedWingedDuck · daily research posts &amp; replies</span></span><span class="go">→</span></a>
+        <a href="https://www.threads.com/@reddwingduck" target="_blank" rel="noopener"><span><span class="lg-name">Threads</span><span class="lg-handle">@reddwingduck · the last month of work, reworked</span></span><span class="go">→</span></a>
+        <a href="https://www.instagram.com/reddwingduck/" target="_blank" rel="noopener"><span><span class="lg-name">Instagram</span><span class="lg-handle">@reddwingduck · the shop window: figures &amp; results</span></span><span class="go">→</span></a>
+      </div>
+    </details>
+    <details class="find-toggle">
+      <summary><span class="ft-label">Research</span><span class="ft-hint">Zenodo &amp; ORCID - the thesis and my researcher record.</span><span class="ft-action">links</span><span class="ft-chevron" aria-hidden="true">▾</span></summary>
+      <div class="link-grid">
+        <a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener"><span><span class="lg-name">Zenodo</span><span class="lg-handle">DOI 10.5281/zenodo.23439074 · the Kalman thesis</span></span><span class="go">→</span></a>
+        <a href="https://orcid.org/0009-0005-9420-8930" target="_blank" rel="noopener"><span><span class="lg-name">ORCID</span><span class="lg-handle">0009-0005-9420-8930 · researcher record</span></span><span class="go">→</span></a>
+      </div>
+    </details>
+    <details class="find-toggle">
+      <summary><span class="ft-label">Writing</span><span class="ft-hint">Bearblog &amp; X Articles - the blog and the long-form pieces.</span><span class="ft-action">links</span><span class="ft-chevron" aria-hidden="true">▾</span></summary>
+      <div class="link-grid">
+        <a href="https://redwingduck.bearblog.dev/" target="_blank" rel="noopener"><span><span class="lg-name">Bearblog - From the Duck Blind</span><span class="lg-handle">redwingduck.bearblog.dev · weekly, in my own words</span></span><span class="go">→</span></a>
+        <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener"><span><span class="lg-name">X Articles</span><span class="lg-handle">Long-form: the galaxy-rotation method article</span></span><span class="go">→</span></a>
+      </div>
+    </details>
+  </div>
+
   <!-- SUPPORT -->
   <div class="support-note" aria-labelledby="support-h">
     <h2 id="support-h">Support this work</h2>
     <p>If the research, the writing, or the tools here are useful to you, you can support all of it generally on Ko-fi. Tips are not just for EQtxt: they help keep the research independent, EQtxt free, and Retroment Gaming moving.</p>
     <a href="https://ko-fi.com/redwingedduck" target="_blank" rel="noopener">Support on Ko-fi →</a>
-  </div>
-
-  <!-- CONNECT -->
-  <div class="connect" id="connect">
-    <h2>Find me online</h2>
-    <p>I’d rather chime in once I’ve thought something through than be the center of attention. Come argue with me.</p>
-    <div class="link-grid">
-      <a href="https://x.com/RedWingedDuck" target="_blank" rel="noopener"><span><span class="lg-name">X</span><span class="lg-handle">@RedWingedDuck · daily research posts &amp; replies</span></span><span class="go">→</span></a>
-      <a href="https://redwingduck.bearblog.dev/" target="_blank" rel="noopener"><span><span class="lg-name">Bearblog - From the Duck Blind</span><span class="lg-handle">redwingduck.bearblog.dev · weekly, in my own words</span></span><span class="go">→</span></a>
-      <a href="https://www.threads.com/@reddwingduck" target="_blank" rel="noopener"><span><span class="lg-name">Threads</span><span class="lg-handle">@reddwingduck · the last month of work, reworked</span></span><span class="go">→</span></a>
-      <a href="https://www.instagram.com/reddwingduck/" target="_blank" rel="noopener"><span><span class="lg-name">Instagram</span><span class="lg-handle">@reddwingduck · the shop window: figures &amp; results</span></span><span class="go">→</span></a>
-      <a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener"><span><span class="lg-name">Zenodo</span><span class="lg-handle">DOI 10.5281/zenodo.23439074 · the Kalman thesis</span></span><span class="go">→</span></a>
-      <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener"><span><span class="lg-name">X Articles</span><span class="lg-handle">Long-form: the galaxy-rotation method article</span></span><span class="go">→</span></a>
-    </div>
   </div>
 
   <footer>
