@@ -3,6 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- This frame is authored light-only: a white sheet of paper, by
+         design, whatever scheme the surrounding page or viewer is in.
+         Declaring that (here and on :root below) is also the opt-out
+         from browser forced darkening ("auto dark" themes in Chrome,
+         WebView and similar viewers): a viewer that darkens pages on
+         its own lightens text paint but darkens background paint, and
+         MathLive draws exactly two things as background paint — the
+         fraction bar and the radical's top line are pseudo-elements
+         with background: currentColor. Under forced darkening the
+         glyphs came out white while those two lines were darkened
+         along with the field behind them, so they vanished into it.
+         With the light-only declaration most darkening engines leave
+         this frame alone and it renders as authored, the same as on
+         the live site — and because a declaration can be ignored, the
+         demo script below also repaints those two lines as borders
+         (foreground paint, which darkening lightens along with the
+         glyphs) so they survive even in a viewer that darkens this
+         frame anyway. -->
+    <meta name="color-scheme" content="light only" />
     <title>EQtxt — paste test</title>
     <link rel="stylesheet" href="./eqtxt-renderer.css" />
     <!-- Static KaTeX fonts, the same sheet the front page uses for its
@@ -14,6 +33,11 @@
          rendering blank) in browsers that took that route. -->
     <link rel="stylesheet" href="../mathlive-host/mathlive-static.css" />
     <style>
+      /* Companion to the color-scheme meta above: this document only
+         ever supports the light scheme, so no viewer-side darkening
+         pass gets to repaint it (that pass is what swallowed the
+         fraction and radical lines — see the meta's comment). */
+      :root { color-scheme: light only; }
       /* The body is a flex column at least one frame tall, and the
          editor flexes to fill it: whatever height the frame is given,
          the white field extends to the bottom of it — no dead space
@@ -360,6 +384,50 @@
           } catch (err) { /* no-op */ }
         }
 
+        // --- Rule-line paint fix ------------------------------------
+        // MathLive draws exactly two things as background paint: the
+        // fraction bar (.ML__frac-line:after) and the radical's top
+        // line (.ML__sqrt-line:before) are pseudo-elements filled
+        // with background: currentColor. A viewer that force-darkens
+        // this light-only frame (see the color-scheme note at the top
+        // of the page) lightens text paint but darkens background
+        // paint, so the glyphs come out white while those two lines
+        // are darkened into the field behind them and vanish — the
+        // exact failure in the report, and one the live site never
+        // shows because nothing darkens it there. The color-scheme
+        // declaration asks such viewers to leave the frame alone;
+        // this is the belt to those braces: repaint the two lines as
+        // borders, which are foreground paint and get lightened
+        // along with the glyphs, so the lines stay visible even
+        // where the declaration is ignored. In a normal render
+        // nothing changes: same ink colour, same thickness (the
+        // fraction bar keeps honouring a custom --frac-line-thickness),
+        // same place — a border where the filled box was. The style
+        // goes into the field's own shadow root (the same reach the
+        // caret fix above already uses), once per field; a field
+        // whose shadow root is not up yet is retried from the
+        // indicator loop while it holds focus.
+        function paintRuleLines(field) {
+          try {
+            var root = field.shadowRoot;
+            if (!root ||
+                root.querySelector("style[data-demo-rule-lines]")) return;
+            var st = document.createElement("style");
+            st.setAttribute("data-demo-rule-lines", "");
+            st.textContent =
+              ".ML__frac-line:after {" +
+              " background: transparent !important;" +
+              " border-top: var(--frac-line-thickness, max(1px, 0.04em))" +
+              " solid currentColor !important;" +
+              " min-height: 0 !important; height: 0 !important; }" +
+              ".ML__sqrt-line:before {" +
+              " background: transparent !important;" +
+              " border-top: max(1px, 0.04em) solid currentColor !important;" +
+              " min-height: 0 !important; height: 0 !important; }";
+            root.appendChild(st);
+          } catch (err) { /* no-op */ }
+        }
+
         function positionIndicator() {
           var field = indicatorField;
           if (!field || !field.isConnected ||
@@ -368,6 +436,7 @@
             return;
           }
           restoreStandardCaret(field);
+          paintRuleLines(field);
           var host = field.closest(".composer-math") || field;
           var r = host.getBoundingClientRect();
           if (r.width < 1 || r.height < 1) {
@@ -409,6 +478,7 @@
         function showIndicator(field) {
           indicatorField = field;
           restoreStandardCaret(field);
+          paintRuleLines(field);
           if (!indicatorRaf) {
             indicatorRaf = requestAnimationFrame(indicatorLoop);
           }
@@ -809,6 +879,7 @@
           // keep it that way — "auto" is what used to pop the math
           // keyboard up unasked on every tap.
           try { field.mathVirtualKeyboardPolicy = "manual"; } catch (err) { /* no-op */ }
+          paintRuleLines(field);
           if (field.dataset.demoPrepared === "on") return;
           field.dataset.demoPrepared = "on";
 
