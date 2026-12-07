@@ -1,0 +1,36 @@
+# John Holder — full description
+
+## Who he is
+
+John Holder is an independent researcher and developer in Melrose, Florida. He worked 11 years in IT (service desk and systems support) and now works in retail while doing independent mathematics research and building software in the open. His own summary, from his website: "I take equations apart term by term: first a Kalman filter, then a galaxy." ORCID: 0009-0005-9420-8930. GitHub: RedWing-Duck. X: @RedWingedDuck. LinkedIn: linkedin.com/in/johnholder46.
+
+## The Kalman filter thesis
+
+His thesis (95 pages, published on Zenodo in October 2026; concept DOI 10.5281/zenodo.23439074, Final-1 version DOI 10.5281/zenodo.23439075) classifies the failure sets of scalar stationary linear Ornstein-Uhlenbeck (Kalman) filters under a fixed error-variance tolerance. The failure set — the parameter values at which a filter's steady-state error variance exceeds the tolerance — takes one of four shapes: a threshold, a bounded window, two rays, or a mixed shape. Which shape occurs is fixed by a finite signature of the error curve. A separate public repository (Bounded-Failure-Window) holds the verification record: 182 checks, with failures diagnosed and re-checked.
+
+The application repository, KF-Classification-Application (MIT, public), applies the classification: a runnable Python classifier, eight audits of published third-party filters (Epstein; Sinopoli 2004; Mo & Sinopoli; Schenato; Censi; Saho; Becker; ControlSystems.jl), a DSM benchmark, an exploratory galaxy-rotation application (method only, not a gravity claim), and a correlated-noise study. Its showcase page is at https://redwing-duck.github.io/KF-Classification-Application/showcase/.
+
+## The galaxy rotation study
+
+The same pick-apart method was applied to galaxy rotation curves, testing Helix Field Theory's switched-bridge models against SPARC, MaNGA, LITTLE THINGS, and ATLAS3D data in pre-registered phases. Final-Draft-3 (72 pages, 138 tests) is complete and the results stand as published; the study is parked by choice. The public record, including every pre-registration, result, and erratum, is in the Galaxy-Rotation-Study repository on GitHub.
+
+## EQtxt
+
+EQtxt is a free, open-source (MIT) math-first text editor: type prose normally and edit real, visual equations inline where they sit in the sentence, instead of writing LaTeX code blocks or pasting images of math. It ships in four forms from one repository (RedWing-Duck/eqtxt): a drop-in renderer for other software's input windows, a browser extension, a website harness, and a desktop document editor. Current version 0.1.1 (December 6, 2026). Homepage and live demo: https://redwing-duck.github.io/eqtxt/.
+
+## Retroment Gaming
+
+Retroment Gaming is his indie game and software studio (sole proprietor, Florida). The concept: offline-first, sharable games where the algorithm is the asset, built in the open, including community-directed game builds on weekly livestreams and the game Hollow Road, currently in development.
+
+## Writing and disclosure
+
+His research-journey blog is "From the Duck Blind" on Bear Blog (redwingduck.bearblog.dev). He discloses AI use in his research and game development; the thesis Declaration names the AI systems used (Gemini, Claude, ChatGPT, Grok, Muse, NotebookLM). Support for the work is voluntary, via Ko-fi (ko-fi.com/redwingedduck), framed as general support for the work.
+
+## Links
+
+- Website: https://redwing-duck.github.io/
+- Thesis (concept DOI): https://doi.org/10.5281/zenodo.23439074
+- KF-Classification-Application showcase: https://redwing-duck.github.io/KF-Classification-Application/showcase/
+- EQtxt: https://redwing-duck.github.io/eqtxt/
+- Blog: https://redwingduck.bearblog.dev/
+- ORCID: 0009-0005-9420-8930
