@@ -1,0 +1,26 @@
+# John Holder
+
+> John Holder is an independent researcher and developer in Melrose, Florida. His thesis mapped the failure-set shapes of stationary linear Kalman filters and was published on Zenodo. He is the developer of EQtxt, a free open-source math-first text editor, and the founder of Retroment Gaming, an indie game and software studio. His site collects the research, the software, and where each project stands.
+
+John Holder worked 11 years in IT before moving toward research and software. His thesis (95 pages, Zenodo) classifies the shapes a scalar stationary linear filter's failure set can take under a fixed error-variance tolerance: a threshold, a bounded window, two rays, or a mixed shape. The same method was then applied to galaxy rotation curves (Final-Draft-3, 72 pages, 138 tests). Current building: EQtxt (released, v0.1.1) and Retroment Gaming. ORCID: 0009-0005-9420-8930. GitHub: RedWing-Duck.
+
+## Research
+
+- [Personal website](https://redwing-duck.github.io/): The research, the quest log of where each project stands, and the live EQtxt demo.
+- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): Failure-set classification for scalar stationary linear OU filters under fixed error-variance tolerance.
+- [KF-Classification-Application showcase](https://redwing-duck.github.io/KF-Classification-Application/showcase/): The classification applied — the classifier tool, eight audits of published filters, and application pilots.
+- [Galaxy Rotation Study repository](https://github.com/RedWing-Duck/Galaxy-Rotation-Study): The galaxy rotation tests, their pre-registrations, results, and errata.
+
+## Software
+
+- [EQtxt](https://redwing-duck.github.io/eqtxt/): Free, open-source, math-first text editor — type prose normally and edit equations visually, inline. Renderer, browser extension, website harness, and desktop editor from one repository.
+- [Full description for LLMs](https://redwing-duck.github.io/llms-full.txt): The complete description of the author, the research, and the projects in one file.
+
+## Writing
+
+- [From the Duck Blind (Bear Blog)](https://redwingduck.bearblog.dev/): The author's research-journey blog.
+
+## Optional
+
+- [Support this work on Ko-fi](https://ko-fi.com/redwingedduck): Voluntary donations that support the author's work.
+- [LinkedIn](https://www.linkedin.com/in/johnholder46): The author's professional profile.
