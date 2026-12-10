@@ -862,6 +862,12 @@
         <div class="stat"><div class="n">0.92</div><div class="l">χ² ratio — bootstrap interval crosses one</div></div>
         <div class="stat"><div class="n">138</div><div class="l">tests in the published study · 72 pages</div></div>
       </div>
+      <div class="doi-row">
+        <span class="doi">DOI 10.5281/zenodo.25019350</span>
+        <button class="copy-btn" id="copyDoiGalaxy" type="button">Copy DOI</button>
+        <span class="copy-note" id="copyNoteGalaxy" role="status" aria-live="polite"></span>
+        <a href="https://doi.org/10.5281/zenodo.25019350" target="_blank" rel="noopener">Read it on Zenodo →</a>
+      </div>
     </div>
 
     <details class="deep-toggle reveal">
@@ -1226,6 +1232,26 @@
         try{ document.execCommand('copy'); done(); }catch(e){ note.textContent = text; }
         document.body.removeChild(ta);
       }
+    });
+  }
+
+  // Copy DOI (galaxy study)
+  var btnG = document.getElementById('copyDoiGalaxy');
+  var noteG = document.getElementById('copyNoteGalaxy');
+  if(btnG){
+    btnG.addEventListener('click', function(){
+      var text = '10.5281/zenodo.25019350';
+      function done(){ noteG.textContent = 'Copied \u2713'; setTimeout(function(){ noteG.textContent=''; }, 2600); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){ noteG.textContent = text; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
     });
   }
 
