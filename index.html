@@ -17,7 +17,7 @@
 <meta name="twitter:title" content="John Holder" />
 <meta name="twitter:description" content="John Holder - independent researcher in Melrose, Florida. Kalman filter failure sets, galaxy rotation tests, EQtxt, and Retroment Gaming." />
 <meta name="twitter:image" content="https://redwing-duck.github.io/og-image.png" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>John Holder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -377,9 +377,6 @@
   .level-select .ls-title{font-family:var(--pixel);font-size:.56rem;line-height:1.7;color:#ffd9a0;margin-right:4px}
   .level-select a{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;border:1px solid rgba(255,255,255,.25);border-radius:6px;color:var(--midnight-ink);text-decoration:none;font-family:var(--mono);font-size:.8rem;font-weight:600}
   .level-select a:hover{border-color:#ffd9a0;color:#fff;text-decoration:underline}
-  .motion-toggle{margin-left:auto;min-height:36px;padding:6px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--midnight-ink);font-family:var(--mono);font-size:.8rem;font-weight:600;cursor:pointer}
-  .motion-toggle:hover{border-color:#ffd9a0;color:#fff}
-  .motion-toggle[aria-pressed="true"]{background:#ffd9a0;border-color:#ffd9a0;color:#1a1206}
 
   h1.hero-title{font-size:clamp(2.15rem,6.2vw,3.85rem);line-height:1.08;letter-spacing:-.01em}
 
@@ -401,19 +398,7 @@
   @media (min-width:680px){ .devlog li{grid-template-columns:118px 1fr;gap:14px} }
   .devlog .dl-when{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.05em;color:var(--accent-ink);text-transform:uppercase;padding-top:3px}
   .devlog strong{color:var(--ink)}
-
-  /* ---------- rotation on scroll: the galaxy sweep ---------- */
-  .rot-band{margin-top:30px;background:var(--midnight);color:var(--midnight-ink);border-radius:16px;padding:26px 24px;display:grid;grid-template-columns:1fr;gap:22px}
-  @media (min-width:820px){ .rot-band{grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center} }
-  .rot-band h4{font-family:var(--serif);font-size:1.3rem;margin:0 0 8px;line-height:1.25}
-  .rot-band p{color:var(--midnight-ink-2);font-size:.95rem;margin:0 0 10px;max-width:34em}
-  .rot-band p strong{color:#fff}
-  .rot-readout{font-family:var(--mono);font-size:.85rem;color:#ffd9a0;margin:12px 0 0}
-  .rot-stage{position:relative}
-  .rot-stage svg{width:100%;height:auto;display:block}
-  .rot-spiral-wrap{display:flex;align-items:center;gap:14px;margin-top:10px}
-  .rot-spiral-wrap svg{width:58px;height:58px;flex:0 0 auto}
-  .rot-spiral-wrap p{margin:0;font-size:.85rem}
+  @media (min-width:820px){ }
   .save-label{font-family:var(--pixel);font-size:.56rem;line-height:1.7;color:var(--accent-ink);text-transform:uppercase;margin:0 0 14px}
   .egg{font-family:var(--pixel);font-size:.52rem;line-height:1.8;color:var(--ink-3)}
 
@@ -857,7 +842,7 @@
       <p>Galaxy rotation curves are where gravity theories go to be humbled. What carried over from my Kalman work wasn’t the Kalman gain topology itself: it was the methodology. <strong>Picking an equation apart term by term, sweeping its variables across their ranges, and checking the mapping graphs</strong> to see where the behavior holds, where it bends, and where it breaks. Applied to rotation curves, that method froze the constants and tested on <strong>13 LITTLE THINGS dwarf galaxies outside the SPARC sample</strong> the parameters came from: <strong>χ²/pt 28.6 against MOND’s 31.2</strong> out-of-sample — a ratio of 0.92, with a bootstrap interval that crosses one, so an edge rather than a separation. Four of the original 17 test galaxies turned out to be galaxies from the fitting sample under other names; the rerun on the clean 13 is the result quoted here, and the correction is disclosed in the paper itself.</p>
       <p>The study is published: <em>Galaxy Rotation Curves and Their Extensions: Tests of Helix-Field, MOND-Type and Related Laws</em>, Zenodo, DOI <a href="https://doi.org/10.5281/zenodo.25019350">10.5281/zenodo.25019350</a>, with the working public in the <a href="https://github.com/RedWing-Duck/Galaxy-Rotation-Study">repo</a>. And the next round of work has a clear shape now, and it is a fork. <strong>Down one branch, the flat curve is a cloud: an extended halo of dark matter around every galaxy, described by a halo equation. Down the other, there is no cloud — instead a new acceleration scale, a<sub>0</sub>, changes the equation of gravity itself, and teleparallel geometry changes the picture underneath it.</strong> The two panels behind the toggles below are those two branches, built the same way as the thesis figure above: the equation taken apart on one side, the graph it produces on the other.</p>
       <div class="galaxy-headline-stats" aria-label="Galaxy rotation headline results">
-        <div class="stat"><div class="n">28.6 vs 31.2</div><div class="l">χ²/pt out-of-sample — this method vs MOND</div></div>
+        <div class="stat"><div class="n">28.6 vs 31.2</div><div class="l">χ²/pt out-of-sample — the switched law vs MOND</div></div>
         <div class="stat"><div class="n">13</div><div class="l">LITTLE THINGS dwarfs, outside the SPARC sample</div></div>
         <div class="stat"><div class="n">0.92</div><div class="l">χ² ratio — bootstrap interval crosses one</div></div>
         <div class="stat"><div class="n">138</div><div class="l">tests in the published study · 72 pages</div></div>
@@ -866,7 +851,7 @@
         <span class="doi">DOI 10.5281/zenodo.25019350</span>
         <button class="copy-btn" id="copyDoiGalaxy" type="button">Copy DOI</button>
         <span class="copy-note" id="copyNoteGalaxy" role="status" aria-live="polite"></span>
-        <a href="https://doi.org/10.5281/zenodo.25019350" target="_blank" rel="noopener">Read it on Zenodo →</a>
+        <a href="https://doi.org/10.5281/zenodo.25019350" target="_blank" rel="noopener">Read it on Zenodo →</a> <a href="https://redwing-duck.github.io/Galaxy-Rotation-Study/article/" target="_blank" rel="noopener">Read the article version →</a>
       </div>
     </div>
 
@@ -1035,7 +1020,7 @@
           <p style="font-size:.86rem;color:var(--ink-3);margin:6px 0 0;max-width:none">Why the geometry matters, not just the curve: in the halo picture the extra pull is <em>stuff</em> — mass you cannot see, distributed by the cloud equation. In the a<sub>0</sub> picture the extra pull is <em>law</em> — and in its teleparallel form, a different geometric quantity underneath the law. Same flat curves on the graph, two completely different universes behind them. Telling them apart is the work: the theories part company in places a rotation curve alone can’t reach, and that is where I’ll be pushing next.</p>
         </div>
       </div>
-      <figcaption>The acceleration plot is schematic, drawn from the μ(a/a<sub>0</sub>) relation with a<sub>0</sub> = 1.2 × 10<sup>−10</sup> m/s² — the value reported across the MOND literature, not a fit of mine. The method article from the completed study is still the record of how the testing was done: <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener">how the galaxy-rotation tests were run, on X →</a></figcaption>
+      <figcaption>The acceleration plot is schematic, drawn from the μ(a/a<sub>0</sub>) relation with a<sub>0</sub> = 1.2 × 10<sup>−10</sup> m/s² — the value reported across the MOND literature, not a fit of mine. The published paper is now the record of how the testing was done: <a href="https://redwing-duck.github.io/Galaxy-Rotation-Study/article/" target="_blank" rel="noopener">the study’s web article →</a>. The earlier method article stays up as background reading: <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener">how the galaxy-rotation tests were run, on X →</a></figcaption>
     </figure>
     </details>
   </section>
@@ -1079,9 +1064,10 @@
         <p>That includes games built live on stream over a session or two, with chat directing the game in its own exact words.</p>
         <p class="eqtxt-kofi"><a href="https://redwing-duck.github.io/Framework-V2/big-footprint.html" target="_blank" rel="noopener">Play the game →</a></p>
         <ul class="devlog" aria-label="Retroment Gaming dev log">
-          <li><span class="dl-when">Log 01 · Founding</span><span><strong>Setting up as a Florida LLC</strong>, funded by gig-work income, to hold the copyrights and take donations properly.</span></li>
+          <li><span class="dl-when">Log 01 · Founding</span><span><strong>Setting up as a sole proprietor in Florida</strong>, funded by gig-work income, to hold the copyrights and take donations properly.</span></li>
           <li><span class="dl-when">Log 02 · Design rules</span><span>Offline-first, on any device, sharable. The algorithm is the asset: open formulae, not fixed content.</span></li>
           <li><span class="dl-when">Log 03 · Method</span><span>Procedural generation from the same bounded-window thinking as the failure-set research: different every play, by design.</span></li>
+          <li><span class="dl-when">Log 04 · In development</span><span><strong>Hollow Road</strong>, a text-based game, is the current build.</span></li>
         </ul>
       </div>
     </article>
@@ -1103,8 +1089,12 @@
 
   <!-- WRITING -->
   <section id="writing" aria-labelledby="writing-h">
-    <div class="sec-head"><span class="no">03</span><h2 id="writing-h">Writing</h2><p>“From the Duck Blind” on Bearblog - the research journey in my own words, written weekly. Plus longer pieces on X.</p></div>
+    <div class="sec-head"><span class="no">03</span><h2 id="writing-h">Writing</h2><p>“From the Duck Blind” on Bearblog - the research journey in my own words, written regularly. Plus longer pieces on X.</p></div>
     <ul class="post-list">
+      <li class="reveal"><a href="https://redwingduck.bearblog.dev/life-liberty-agency-ai/" target="_blank" rel="noopener">
+        <span class="pt">Life, Liberty, Agency, AI</span><span class="pm">BEARBLOG · DEC 2, 2026 <span class="arrow">→</span></span>
+        <span class="pd">The liberty-agency idea in plain words: liberty is choosing what to look at, agency is deciding what it means, and what AI does to both.</span>
+      </a></li>
       <li class="reveal"><a href="https://redwingduck.bearblog.dev/why-im-doing-what-im-doing/" target="_blank" rel="noopener">
         <span class="pt">Why I’m Doing What I’m Doing</span><span class="pm">BEARBLOG · NOV 23, 2026 <span class="arrow">→</span></span>
         <span class="pd">It started with one question - “how precise can you be?” - looking for the boundary between truth and fact. Why galaxies, why games, and why I’ll be happy if it helps one person think.</span>
@@ -1115,7 +1105,7 @@
       </a></li>
       <li class="reveal"><a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener">
         <span class="pt">The Method Article - curve fitting &amp; algorithm tuning, honestly</span><span class="pm">X ARTICLE · NOV 27, 2026 <span class="arrow">→</span></span>
-        <span class="pd">How the galaxy-rotation tests were actually run: picking equations apart, sweeping variables, checking the mapping graphs - and where the tuning stopped so the out-of-sample test would mean something.</span>
+        <span class="pd">How the galaxy-rotation tests were actually run: picking equations apart, sweeping variables, checking the mapping graphs - and where the tuning stopped so the out-of-sample test would mean something. Written before publication; the published paper is now the record.</span>
       </a></li>
       <li class="reveal"><a href="https://x.com/RedWingedDuck/status/2125914718783348992" target="_blank" rel="noopener">
         <span class="pt">“I use AI to look wider, not to think for me”</span><span class="pm">X · NOV 26, 2026 <span class="arrow">→</span></span>
@@ -1187,12 +1177,13 @@
         <a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener"><span><span class="lg-name">Zenodo</span><span class="lg-handle">DOI 10.5281/zenodo.23439074 · the Kalman thesis</span></span><span class="go">→</span></a>
         <a href="https://orcid.org/0009-0005-9420-8930" target="_blank" rel="noopener"><span><span class="lg-name">ORCID</span><span class="lg-handle">0009-0005-9420-8930 · researcher record</span></span><span class="go">→</span></a>
         <a href="https://github.com/RedWing-Duck" target="_blank" rel="noopener"><span><span class="lg-name">GitHub</span><span class="lg-handle">@RedWing-Duck · verification code for the thesis &amp; projects</span></span><span class="go">→</span></a>
+      <a href="https://www.linkedin.com/in/johnholder46" target="_blank" rel="noopener"><span><span class="lg-name">LinkedIn</span><span class="lg-handle">John Holder · professional profile</span></span><span class="go">→</span></a>
       </div>
     </details>
     <details class="find-toggle">
       <summary><span class="ft-label">Writing</span><span class="ft-hint">Bearblog &amp; X Articles - the blog and the long-form pieces.</span><span class="ft-action">links</span><span class="ft-chevron" aria-hidden="true">▾</span></summary>
       <div class="link-grid">
-        <a href="https://redwingduck.bearblog.dev/" target="_blank" rel="noopener"><span><span class="lg-name">Bearblog - From the Duck Blind</span><span class="lg-handle">redwingduck.bearblog.dev · weekly, in my own words</span></span><span class="go">→</span></a>
+        <a href="https://redwingduck.bearblog.dev/" target="_blank" rel="noopener"><span><span class="lg-name">Bearblog - From the Duck Blind</span><span class="lg-handle">redwingduck.bearblog.dev · regularly, in my own words</span></span><span class="go">→</span></a>
         <a href="https://x.com/RedWingedDuck/article/2126208097068978234" target="_blank" rel="noopener"><span><span class="lg-name">X Articles</span><span class="lg-handle">Long-form: the galaxy-rotation method article</span></span><span class="go">→</span></a>
       </div>
     </details>
@@ -1279,83 +1270,6 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
-
-  // Rotation on scroll: the galaxy sweep (Concept A from the style research).
-  // Static-first: the full curve is drawn in the markup. Motion only replays
-  // the sweep when the reader scrolls, and only when motion is allowed.
-  var band = document.getElementById('rotBand');
-  var path = document.getElementById('rcPath');
-  var point = document.getElementById('rcPoint');
-  var spiral = document.getElementById('rotSpiral');
-  var readout = document.getElementById('rotReadout');
-  var toggle = document.getElementById('motionToggle');
-  var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
-  var motionOn = !reduceMQ.matches;
-  var pathLen = 0;
-  if(path && path.getTotalLength){ try{ pathLen = path.getTotalLength(); }catch(e){ pathLen = 0; } }
-
-  function renderSweep(p){
-    if(!path || !pathLen) return;
-    path.style.strokeDasharray = String(pathLen);
-    path.style.strokeDashoffset = String(pathLen * (1 - p));
-    if(point){
-      var pt = path.getPointAtLength(pathLen * p);
-      point.setAttribute('cx', pt.x.toFixed(1));
-      point.setAttribute('cy', pt.y.toFixed(1));
-    }
-    if(spiral){ spiral.style.transform = 'rotate(' + (p * 55).toFixed(1) + 'deg)'; spiral.style.transformOrigin = '50% 50%'; }
-    if(readout){
-      readout.textContent = p >= 0.995
-        ? 'Sweep: 100%. Curve complete: fast rise near the centre, flat at large radius.'
-        : 'Sweep: ' + Math.round(p * 100) + '% of the radius covered. Keep scrolling.';
-    }
-  }
-  function renderStatic(){
-    if(!path || !pathLen) return;
-    path.style.strokeDasharray = 'none';
-    path.style.strokeDashoffset = '0';
-    if(point){ var pt = path.getPointAtLength(pathLen); point.setAttribute('cx', pt.x.toFixed(1)); point.setAttribute('cy', pt.y.toFixed(1)); }
-    if(spiral){ spiral.style.transform = 'rotate(32deg)'; spiral.style.transformOrigin = '50% 50%'; }
-    if(readout){ readout.textContent = 'Sweep: complete curve shown. Motion is off, so the curve simply stays drawn.'; }
-  }
-  function sweepProgress(){
-    if(!band) return 1;
-    var r = band.getBoundingClientRect();
-    var vh = window.innerHeight || 800;
-    var start = vh * 0.88;
-    var total = r.height + vh * 0.45;
-    var p = (start - r.top) / total;
-    return Math.max(0, Math.min(1, p));
-  }
-  var ticking = false;
-  function updateSweep(){
-    ticking = false;
-    if(!band) return;
-    if(motionOn){ renderSweep(sweepProgress()); } else { renderStatic(); }
-  }
-  function onScroll(){
-    if(!ticking){ ticking = true; window.requestAnimationFrame ? window.requestAnimationFrame(updateSweep) : updateSweep(); }
-  }
-  if(band && path && pathLen){
-    window.addEventListener('scroll', onScroll, { passive:true });
-    window.addEventListener('resize', onScroll);
-    updateSweep();
-  }
-  function syncToggle(){
-    if(!toggle) return;
-    toggle.setAttribute('aria-pressed', motionOn ? 'false' : 'true');
-    toggle.textContent = motionOn ? 'Motion: on' : 'Motion: off';
-  }
-  if(toggle){
-    toggle.addEventListener('click', function(){
-      motionOn = !motionOn;
-      syncToggle();
-      updateSweep();
-    });
-    syncToggle();
-    if(!motionOn){ updateSweep(); }
-  }
-
 })();
 </script>
 
