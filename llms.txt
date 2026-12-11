@@ -7,7 +7,7 @@ John Holder worked 11 years in IT before moving toward research and software. Hi
 ## Research
 
 - [Personal website](https://redwing-duck.github.io/): The research, the quest log of where each project stands, and the live EQtxt demo.
-- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): Failure-set classification for scalar stationary linear OU filters under fixed error-variance tolerance.
+- [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): Shape Classification of Failure-Sets in Stationary Linear Filters.
 - [KF-Classification-Application showcase](https://redwing-duck.github.io/KF-Classification-Application/showcase/): The classification applied — the classifier tool, eight audits of published filters, and application pilots.
 - [Galaxy rotation study (Zenodo)](https://doi.org/10.5281/zenodo.25019350): Galaxy Rotation Curves and Their Extensions — tests of Helix-Field, MOND-type and related laws, published December 2026.
 - [Galaxy rotation study, article version](https://redwing-duck.github.io/Galaxy-Rotation-Study/article/): The published study as a readable web article, with the scorecard and full references.
@@ -26,3 +26,5 @@ John Holder worked 11 years in IT before moving toward research and software. Hi
 
 - [Support this work on Ko-fi](https://ko-fi.com/redwingedduck): Voluntary donations that support the author's work.
 - [LinkedIn](https://www.linkedin.com/in/johnholder46): The author's professional profile.
+- [Threads](https://www.threads.com/@reddwingduck): Daily posts and replies.
+- [Instagram](https://www.instagram.com/reddwingduck/): A shop window for the work.
