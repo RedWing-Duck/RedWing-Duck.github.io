@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Independent testing of Kalman filters: one output, one variable swept at a fixed tolerance against an independent reference, with the failure boundary bracketed and the failure shape mapped. One pro bono pilot available." />
+<meta property="og:title" content="Kalman Filter Testing | John Holder" />
+<meta property="og:description" content="Independent testing of Kalman filters: one output, one variable swept at a fixed tolerance against an independent reference, with the failure boundary bracketed and the failure shape mapped. One pro bono pilot available." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://redwing-duck.github.io/filter-testing/" />
+<meta property="og:image" content="https://redwing-duck.github.io/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kalman Filter Testing | John Holder" />
+<meta name="twitter:description" content="Independent testing of Kalman filters: one output, one variable swept at a fixed tolerance against an independent reference, with the failure boundary bracketed and the failure shape mapped. One pro bono pilot available." />
+<meta name="twitter:image" content="https://redwing-duck.github.io/og-image.png" />
+<link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<title>Kalman Filter Testing | John Holder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f2f4f7;
+    --bg-raise:#ffffff;
+    --bg-soft:#e8edf3;
+    --ink:#0d1d38;
+    --ink-2:#33465e;
+    --ink-3:#596d84;
+    --line:#cfd9e4;
+    --line-soft:#dde4ec;
+    --midnight:#0a1a33;
+    --midnight-2:#102646;
+    --midnight-ink:#eaf0f8;
+    --midnight-ink-2:#b9c9dd;
+    --accent:#a96a1f;
+    --accent-ink:#8a5514;
+    --accent-soft:#f3e6d3;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#071224;
+      --bg-raise:#0c1d38;
+      --bg-soft:#0f2547;
+      --ink:#e9eff8;
+      --ink-2:#bccce0;
+      --ink-3:#8ea3bc;
+      --line:#27405f;
+      --line-soft:#1d3350;
+      --midnight:#050f1f;
+      --midnight-2:#0a1a33;
+      --accent:#e2a659;
+      --accent-ink:#eebd7f;
+      --accent-soft:#2c2110;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb, var(--line) 26%, transparent) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--line) 26%, transparent) 1px, transparent 1px);background-size:30px 30px;color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink);text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  main{padding:34px 0 64px}
+
+  .back-link{font-family:var(--mono);font-size:.86rem;font-weight:600;letter-spacing:.02em;text-decoration:none;display:inline-block;margin:0 0 26px}
+  .back-link:hover{text-decoration:underline}
+
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 22px;color:var(--ink);max-width:18em}
+  h2{font-family:var(--serif);font-weight:700;font-size:1.55rem;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+
+  .test-lede{font-size:1.14rem;line-height:1.6;color:var(--ink-2);max-width:44em;margin:0 0 16px}
+  .test-marketing{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44em;margin:0 0 28px}
+  .test-scheduling{font-size:1rem;font-weight:600;line-height:1.6;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:44em;margin:0 0 28px}
+
+  .example{background:var(--bg-raise);border:1px solid var(--line);border-radius:16px;padding:24px 26px;max-width:44em;margin:0 0 34px}
+  .example .ex-label{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
+  .example p{margin:0 0 14px;color:var(--ink-2);line-height:1.6}
+  .example p:last-child{margin-bottom:0}
+  .ex-table{border-collapse:collapse;margin:0 0 14px;font-size:.98rem}
+  .ex-table th,.ex-table td{border:1px solid var(--line);padding:7px 16px;text-align:left}
+  .ex-table th{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--ink-3);background:var(--bg-soft)}
+  .ex-table td{color:var(--ink-2)}
+  .ex-table td:first-child,.ex-table td:nth-child(2){font-family:var(--mono);font-size:.92rem}
+
+  .test-cols{display:grid;grid-template-columns:1fr;gap:20px;margin:0 0 24px}
+  @media (min-width:820px){ .test-cols{grid-template-columns:1fr 1fr;gap:24px} }
+  .test-col{background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:16px;padding:24px 26px}
+  .test-col h2{font-size:1.3rem;margin:0 0 6px}
+  .test-col .test-col-sub{font-size:.9rem;color:var(--ink-3);margin:0 0 16px;line-height:1.5}
+  .test-list{list-style:none;margin:0;padding:0;counter-reset:testitem}
+  .test-list li{position:relative;padding:14px 0 14px 42px;border-top:1px solid var(--line-soft);font-size:.96rem;line-height:1.55;color:var(--ink-2)}
+  .test-list li:first-child{border-top:0;padding-top:4px}
+  .test-list li:last-child{padding-bottom:0}
+  .test-list li::before{counter-increment:testitem;content:counter(testitem);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);color:var(--accent-ink);font-family:var(--mono);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .test-list li:first-child::before{top:4px}
+  .test-list strong{color:var(--ink);display:block;margin-bottom:2px}
+
+  .clean-result{margin:0 0 28px;color:var(--ink-2);font-size:.96rem;line-height:1.6;max-width:44em}
+  .clean-result strong{color:var(--ink)}
+
+  .close-line{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44em;margin:0 0 10px}
+  .close-line strong{color:var(--ink)}
+  .pdf-line{font-size:1rem;margin:0 0 30px}
+
+  .ft-form-block{background:var(--midnight);color:var(--midnight-ink);border-radius:16px;padding:26px 26px 22px;max-width:44em}
+  .ft-form-block h2{color:#fff;margin:0 0 16px}
+  .ft-form label{display:block;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffd9a0;margin:0 0 6px}
+  .ft-form .field{margin:0 0 16px}
+  .ft-form input[type="text"],.ft-form input[type="email"],.ft-form textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:10px;color:var(--midnight-ink);font-family:var(--sans);font-size:1rem;line-height:1.5;padding:10px 12px}
+  .ft-form textarea{min-height:120px;resize:vertical}
+  .ft-form .check{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px}
+  .ft-form .check input[type="checkbox"]{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  .ft-form .check label{font-family:var(--sans);font-size:.96rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--midnight-ink);margin:0}
+  .ft-form button[type="submit"]{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:10px;border:1px solid #ffd9a0;background:#ffd9a0;color:#1a1206;font-family:var(--sans);font-weight:700;font-size:.98rem;cursor:pointer}
+  .ft-form button[type="submit"]:hover{filter:brightness(1.06)}
+  .form-note{font-size:.92rem;color:var(--midnight-ink-2);line-height:1.55;margin:16px 0 0}
+  .x-line{font-size:.96rem;color:var(--ink-2);margin:18px 0 0}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main>
+      <p style="margin:26px 0 0"><a class="back-link" href="https://redwing-duck.github.io/">← Back to John Holder</a></p>
+
+      <h1>Can your filter pass both endpoints and still fail in between?</h1>
+
+      <p class="test-lede">I test other people's filters the same way my thesis is built. One scalar output, one variable swept, everything else held locked, checked against an independent reference measurement. That is how you find a failure that sits in the middle of a range, the kind endpoint tests can pass right over. This is an independent test only. I do not sell a rebuild, so a clean result is a real result.</p>
+
+      <p class="test-marketing">Not a replacement for your full test suite. This is the layer a suite can skip: one output, one variable swept at a fixed tolerance, so you get the boundary bracketed between the last setting that passed and the first one that failed, and the shape of the failure, not just pass or fail on the runs you happened to test.</p>
+
+      <div class="example">
+        <p class="ex-label">An analytical example from my thesis work. No customer data.</p>
+        <p>With the noise's correlation time tau swept at matched variance (lambda = Sigma = v = 1) and an error limit of 0.40:</p>
+        <table class="ex-table">
+          <thead>
+            <tr><th>tau</th><th>error</th><th>result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0.1</td><td>0.3651</td><td>pass</td></tr>
+            <tr><td>1</td><td>0.5000</td><td>fail</td></tr>
+            <tr><td>10</td><td>0.3651</td><td>pass</td></tr>
+          </tbody>
+        </table>
+        <p>Both ends pass. The middle fails, between tau approx 0.146 and tau approx 6.854. A test that only checks the ends of a range would call this filter fine.</p>
+      </div>
+
+      <div class="test-cols">
+        <div class="test-col">
+          <h2>This is what I'll need</h2>
+          <p class="test-col-sub">Three things. Without all three there is no honest test to run.</p>
+          <ol class="test-list">
+            <li><strong>One shareable sensor log</strong>A recorded run from your system, with the filter running on it. It does not have to be your best run. A normal run is fine, and a run where you already suspect trouble is even better.</li>
+            <li><strong>One independent reference measurement</strong>Something outside the filter to check it against. Ground truth, a second instrument, a hand checked value. If the only check is the filter checking itself, there is nothing to test it against.</li>
+            <li><strong>One accuracy requirement</strong>The error limit that matters to you, stated plainly. Have a log and a limit in mind. How far off is too far off. That limit is what turns the run into a pass or a fail.</li>
+          </ol>
+        </div>
+        <div class="test-col">
+          <h2>This is what you'll get back</h2>
+          <p class="test-col-sub">Four things, all from that one run and that one sweep.</p>
+          <ol class="test-list">
+            <li><strong>A pass / fail plot</strong>Your error against the one variable I swept, with your accuracy limit drawn on it. You can see where the filter holds, where it crosses the limit, and what shape that failure takes.</li>
+            <li><strong>Uncertainty around the boundary</strong>Where the edge of failure actually sits, and how sure I am about that spot. A boundary without its uncertainty is only half a result.</li>
+            <li><strong>A comparison with your existing test procedure</strong>What your current tests already catch, and what this sweep catches that they do not. If your procedure already covers it, I will say so.</li>
+            <li><strong>A replayable regression test</strong>A test you can rerun on the same log, and on later logs, to see if a change fixed the failure or just moved it somewhere else.</li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="clean-result"><strong>A clean result counts too.</strong> If the sweep shows your filter holds across the range, and your existing procedure already catches what matters, that is a useful result. It means the procedure works, and now you have the plot and the rerun test to show it. I am not looking to find a failure that is not there.</p>
+
+      <p class="test-scheduling">Scheduling: I run one test at a time, and a start date is agreed after I review a completed intake. I am offering one pro bono pilot test for a team that can supply a complete intake and agrees the results can be published as a case study, named or anonymized. Pricing follows the pilot.</p>
+
+      <p class="close-line"><strong>Have a log and a limit in mind?</strong> Bring the three items above and start with one output and one variable.</p>
+      <p class="pdf-line"><a href="../assets/filter-testing-intake.pdf">Open the intake form (PDF) →</a></p>
+
+      <div class="ft-form-block">
+        <h2>Start a test</h2>
+        <form class="ft-form" method="POST" action="https://formspree.io/f/mgaynjja">
+          <div class="field">
+            <label for="ft-name">Your name</label>
+            <input type="text" id="ft-name" name="name" />
+          </div>
+          <div class="field">
+            <label for="ft-email">Your email</label>
+            <input type="email" id="ft-email" name="email" />
+          </div>
+          <div class="field">
+            <label for="ft-message">About your filter and the run you have in mind</label>
+            <textarea id="ft-message" name="message"></textarea>
+          </div>
+          <div class="check">
+            <input type="checkbox" id="ft-has" name="has_log_and_limit" />
+            <label for="ft-has">I have a log and a limit in mind</label>
+          </div>
+          <button type="submit">Send</button>
+        </form>
+        <p class="form-note">No log attached here. The form says where things stand, and we arrange the transfer from there.</p>
+      </div>
+      <p class="x-line">Or message me on X at <a href="https://x.com/RedWingedDuck">@RedWingedDuck</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -522,10 +522,10 @@
   .bc-contacts a span{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--ink-3)}
   .bc-contacts a:hover span{color:var(--accent-ink)}
   /* make the Testing jump-links stand out in both nav strips */
-  .topnav a[href="#testing"]{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
-  .topnav a[href="#testing"]:hover{background:var(--accent);color:#fff}
-  @media (prefers-color-scheme: dark){ .topnav a[href="#testing"]:hover{color:#1a1206} }
-  .level-select a[href="#testing"]{border-color:#ffd9a0;color:#ffd9a0;background:rgba(255,217,160,.12)}
+  .topnav a[href="/filter-testing/"]{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent)}
+  .topnav a[href="/filter-testing/"]:hover{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){ .topnav a[href="/filter-testing/"]:hover{color:#1a1206} }
+  .level-select a[href="/filter-testing/"]{border-color:#ffd9a0;color:#ffd9a0;background:rgba(255,217,160,.12)}
 
   .reveal{opacity:1}
   @media (max-width:680px){
@@ -544,7 +544,7 @@
   <div class="wrap topnav-in">
     <a href="#now">Now</a>
     <a href="#research">Research</a>
-    <a href="#testing">Testing</a>
+    <a href="/filter-testing/">Testing</a>
     <a href="#projects">Quest Log</a>
     <a href="#writing">Writing</a>
     <a href="#background">Background</a>
@@ -729,7 +729,7 @@
     <div class="level-select" aria-label="Level select: quick jumps to each section">
       <span class="ls-title" aria-hidden="true">Level Select</span>
       <a href="#research">1-1 Research</a>
-      <a href="#testing">1-2 Testing</a>
+      <a href="/filter-testing/">1-2 Testing</a>
       <a href="#projects">1-3 Quest Log</a>
       <a href="#writing">1-4 Writing</a>
       <a href="#background">1-5 Background</a>
@@ -1130,47 +1130,16 @@
       </header>
 
       <div class="bc-body">
-        <p class="test-lede">The research is what I do. Testing a filter somebody else built is part of that same work — and this card is the whole offer, plainly stated.</p>
-        <p class="test-start">I start small, the same way the thesis is built. <strong>One scalar output, one variable swept, everything else held locked.</strong> That is how you find a failure that sits in the middle of a range, the kind endpoint tests can pass right over. If the first test shows it needs more, we talk about that after.</p>
-
         <p class="test-independent">This is an independent test only. I do not sell a rebuild, so a clean result is a real result.</p>
 
         <p class="test-marketing">Not a replacement for your full test suite. This is the layer a suite can skip: one output, one variable swept at a fixed tolerance, so you get the boundary bracketed between the last setting that passed and the first one that failed, and the shape of the failure, not just pass or fail on the runs you happened to test.</p>
 
         <p class="test-scheduling">Scheduling: I run one test at a time, and a start date is agreed after I review a completed intake. I am offering one pro bono pilot test for a team that can supply a complete intake and agrees the results can be published as a case study.</p>
 
-        <div class="test-cols">
-          <div class="test-col">
-            <h3>This is what I&rsquo;ll need</h3>
-            <p class="test-col-sub">Three things. Without all three there is no honest test to run.</p>
-            <ol class="test-list">
-              <li><strong>One shareable sensor log</strong>A recorded run from your system, with the filter running on it. It does not have to be your best run. A normal run is fine, and a run where you already suspect trouble is even better.</li>
-              <li><strong>One independent reference measurement</strong>Something outside the filter to check it against. Ground truth, a second instrument, a hand checked value. If the only check is the filter checking itself, there is nothing to test it against.</li>
-              <li><strong>One accuracy requirement</strong>The error limit that matters to you, stated plainly — have a log and a limit in mind. How far off is too far off. That limit is what turns the run into a pass or a fail.</li>
-            </ol>
-          </div>
-          <div class="test-col">
-            <h3>This is what you&rsquo;ll get back</h3>
-            <p class="test-col-sub">Four things, all from that one run and that one sweep.</p>
-            <ol class="test-list">
-              <li><strong>A pass / fail plot</strong>Your error against the one variable I swept, with your accuracy limit drawn on it. You can see where the filter holds, where it crosses the limit, and what shape that failure takes.</li>
-              <li><strong>Uncertainty around the boundary</strong>Where the edge of failure actually sits, and how sure I am about that spot. A boundary without its uncertainty is only half a result.</li>
-              <li><strong>A comparison with your existing test procedure</strong>What your current tests already catch, and what this sweep catches that they do not. If your procedure already covers it, I will say so.</li>
-              <li><strong>A replayable regression test</strong>A test you can rerun on the same log, and on later logs, to see if a change fixed the failure or just moved it somewhere else.</li>
-            </ol>
-          </div>
-        </div>
-
-        <a class="pitch-link" href="assets/filter-testing-intake.pdf">
-          <span class="pl-text"><span class="pl-kicker">PDF form · Pitch + intake · Hand to your engineer</span><span class="pl-title">Open the pitch &amp; intake form (PDF)</span><span class="pl-desc">One PDF file, not a separate page. Part 1 is the pitch a project manager can read in a minute. Part 2 is a fillable form — your engineer types into it, saves it, and hands it back to me. It also lives in the repo at assets/filter-testing-intake.pdf.</span></span>
-          <span class="pl-arrow" aria-hidden="true">→</span>
-        </a>
-
         <div class="test-foot">
-          <p><strong>A clean result counts too.</strong> If the sweep shows your filter holds across the range, and your existing procedure already catches what matters, that is a useful result. It means the procedure works, and now you have the plot and the rerun test to show it. I am not looking to find a failure that is not there.</p>
           <div class="test-cta">
-            <p><strong>Have a log and a limit in mind?</strong> Bring the three items above and start with one output and one variable.</p>
-            <p style="margin-top:10px"><a href="assets/filter-testing-intake.pdf">Open the intake form (PDF) →</a> &nbsp;·&nbsp; <a href="#connect">Find me online →</a></p>
+            <p><a href="/filter-testing/">See how the test works, with a worked example →</a></p>
+            <p style="margin-top:10px"><a href="assets/filter-testing-intake.pdf">Open the intake form (PDF) →</a></p>
             <p style="margin-top:10px">To start, message me on X at <a href="https://x.com/RedWingedDuck" target="_blank" rel="noopener">@RedWingedDuck</a> and I will tell you where to send the filled form and the log.</p>
           </div>
         </div>
