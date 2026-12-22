@@ -6,9 +6,15 @@ John Holder is an independent researcher and developer in Melrose, Florida. He w
 
 ## The Kalman filter thesis
 
-His thesis (95 pages, published on Zenodo in October 2026; concept DOI 10.5281/zenodo.23439074, Final-1 version DOI 10.5281/zenodo.23439075) classifies the failure sets of scalar stationary linear Ornstein-Uhlenbeck (Kalman) filters under a fixed error-variance tolerance. The failure set — the parameter values at which a filter's steady-state error variance exceeds the tolerance — takes one of four shapes: a threshold, a bounded window, two rays, or a mixed shape. Which shape occurs is fixed by a finite signature of the error curve. A separate public repository (Bounded-Failure-Window) holds the verification record: 182 checks, with failures diagnosed and re-checked.
+His thesis (92 pages in the current edition, Final-1.1; first published on Zenodo in October 2026 as Final-1, 95 pages; concept DOI 10.5281/zenodo.23439074, Final-1 version DOI 10.5281/zenodo.23439075) classifies the failure sets of scalar stationary linear Ornstein-Uhlenbeck (Kalman) filters under a fixed error-variance tolerance. The failure set — the parameter values at which a filter's steady-state error variance exceeds the tolerance — takes one of four shapes: a threshold, a bounded window, two rays, or a mixed shape. Which shape occurs is fixed by a finite signature of the error curve. A separate public repository (Bounded-Failure-Window) holds the verification record: 182 checks, with failures diagnosed and re-checked.
 
-The application repository, KF-Classification-Application (AGPL-3.0, public), applies the classification: a runnable Python classifier, eight audits of published third-party filters (Epstein; Sinopoli 2004; Mo & Sinopoli; Schenato; Censi; Saho; Becker; ControlSystems.jl), a DSM benchmark, an exploratory galaxy-rotation application (method only, not a gravity claim), and a correlated-noise study. Its showcase page is at https://redwing-duck.github.io/KF-Classification-Application/showcase/.
+The application repository, KF-Classification-Application (AGPL-3.0, public), applies the classification: a runnable Python classifier, three audits of published third-party filters (Epstein; Sinopoli 2004; Mo & Sinopoli), five reference checks (Schenato; Censi; Saho; Becker; ControlSystems.jl), a DSM benchmark application, an exploratory galaxy-rotation application (method only, not a gravity claim), and a correlated-noise study. Its showcase page is at https://redwing-duck.github.io/KF-Classification-Application/showcase/.
+
+## Filter testing
+
+John Holder tests other people's Kalman filters as an independent service. The test takes a recorded run the client already has, one output, and one variable swept at a fixed error-variance tolerance, checked against an independent reference. The client receives a pass/fail plot against their accuracy limit, the failure boundary bracketed between the last setting that passed and the first one that failed, a comparison with their existing test procedure, and a replayable regression test. It is an independent test only; no rebuild is sold, so a clean result is a real result. It is not a replacement for a full test suite; it covers the layer a suite can skip, the middle of a range that endpoint checks pass over. One pro bono pilot slot is open for a team that can supply a complete intake and agrees the results can be published as a case study, named or anonymized. The testing page, with a worked example and a downloadable sample report, sweep data, and replay test, is at https://redwing-duck.github.io/filter-testing/. Contact is through the form on that page.
+
+The thesis's Chapter 3 normal form, its derivatives, and the optimal envelope have also been formalized in Lean 4 by Dan Hawkley (RLT-KF-001); Holder reproduced the full package on his own machine, and an external audit by Noah Cohen is registered separately. The verification record is at https://github.com/RedWing-Duck/RLT-KF-001-verification.
 
 ## The galaxy rotation study
 
@@ -33,6 +39,7 @@ His research-journey blog is "From the Duck Blind" on Bear Blog (redwingduck.bea
 - Galaxy rotation study (Zenodo): https://doi.org/10.5281/zenodo.25019350
 - Galaxy rotation study, article version: https://redwing-duck.github.io/Galaxy-Rotation-Study/article/
 - KF-Classification-Application showcase: https://redwing-duck.github.io/KF-Classification-Application/showcase/
+- Filter testing: https://redwing-duck.github.io/filter-testing/
 - EQtxt: https://redwing-duck.github.io/eqtxt/
 - Blog: https://redwingduck.bearblog.dev/
 - ORCID: 0009-0005-9420-8930
