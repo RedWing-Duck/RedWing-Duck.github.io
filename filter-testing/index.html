@@ -81,6 +81,7 @@
   .test-scheduling{font-size:1rem;font-weight:600;line-height:1.6;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:44em;margin:0 0 28px}
 
   .kicker{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 12px}
+  .example .dl{margin:12px 0 0;color:var(--ink-2);line-height:1.6}
   .ex-fig{margin:6px 0 14px}
   .ex-fig img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
   .ex-fig figcaption{font-size:.9rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
@@ -159,6 +160,7 @@
         </table>
         <figure class="ex-fig"><img src="tau-window.png" alt="Graph of the optimal error P against correlation time tau at matched variance. The curve rises over the dashed 0.40 tolerance line between tau 0.146 and 6.854, peaks at 0.50 at tau 1, and falls back below the line on both sides." /><figcaption>The same sweep, drawn. The dashed line is the 0.40 limit; the shaded band is the failure window, (0.146, 6.85).</figcaption></figure>
         <p>Both ends pass. The middle fails, between tau approx 0.146 and tau approx 6.854. A test that only checks the ends of a range would call this filter fine.</p>
+        <p class="dl">The full sample package: <a href="../assets/sample-filter-test-report.pdf">Sample report (PDF)</a> · <a href="../assets/sweep-results.csv">Sweep data (CSV)</a> · <a href="../assets/replay-test.py">Replay test (Python)</a></p>
       </div>
 
       <div class="test-cols">
