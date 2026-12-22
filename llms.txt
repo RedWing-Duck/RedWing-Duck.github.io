@@ -1,17 +1,22 @@
 # John Holder
 
-> John Holder is an independent researcher and developer in Melrose, Florida. His thesis mapped the failure-set shapes of stationary linear Kalman filters and was published on Zenodo. He is the developer of EQtxt, a free open-source math-first text editor, and the founder of Retroment Gaming, an indie game and software studio. His site collects the research, the software, and where each project stands.
+> John Holder is an independent researcher and developer in Melrose, Florida. His thesis mapped the failure-set shapes of stationary linear Kalman filters and was published on Zenodo. He is the developer of EQtxt, a free open-source math-first text editor, and the founder of Retroment Gaming, an indie game and software studio. He also tests other people's Kalman filters as an independent service. His site collects the research, the software, the testing service, and where each project stands.
 
-John Holder worked 11 years in IT before moving toward research and software. His thesis (95 pages, Zenodo) classifies the shapes a scalar stationary linear filter's failure set can take under a fixed error-variance tolerance: a threshold, a bounded window, two rays, or a mixed shape. The same method was then applied to galaxy rotation curves in a second study, published on Zenodo in December 2026 (72 pages, 138 tests). Current building: EQtxt (released, v0.2.1) and Retroment Gaming. ORCID: 0009-0005-9420-8930. GitHub: RedWing-Duck.
+John Holder worked 11 years in IT before moving toward research and software. His thesis (92 pages in the current edition, Final-1.1, Zenodo; first published October 2026) classifies the shapes a scalar stationary linear filter's failure set can take under a fixed error-variance tolerance: a threshold, a bounded window, two rays, or a mixed shape. The same method was then applied to galaxy rotation curves in a second study, published on Zenodo in December 2026 (72 pages, 138 tests). Current building: EQtxt (released, v0.2.1) and Retroment Gaming. ORCID: 0009-0005-9420-8930. GitHub: RedWing-Duck.
 
 ## Research
 
 - [Personal website](https://redwing-duck.github.io/): The research, the quest log of where each project stands, and the live EQtxt demo.
 - [Thesis (Zenodo)](https://doi.org/10.5281/zenodo.23439074): Shape Classification of Failure-Sets in Stationary Linear Filters.
-- [KF-Classification-Application showcase](https://redwing-duck.github.io/KF-Classification-Application/showcase/): The classification applied — the classifier tool, eight audits of published filters, and application pilots.
+- [KF-Classification-Application showcase](https://redwing-duck.github.io/KF-Classification-Application/showcase/): The classification applied — the classifier tool, three audits of published filters, five reference checks, and application pilots.
 - [Galaxy rotation study (Zenodo)](https://doi.org/10.5281/zenodo.25019350): Galaxy Rotation Curves and Their Extensions — tests of Helix-Field, MOND-type and related laws, published December 2026.
 - [Galaxy rotation study, article version](https://redwing-duck.github.io/Galaxy-Rotation-Study/article/): The published study as a readable web article, with the scorecard and full references.
 - [Galaxy Rotation Study repository](https://github.com/RedWing-Duck/Galaxy-Rotation-Study): The galaxy rotation tests, their pre-registrations, results, and errata.
+- [RLT-KF-001 verification](https://github.com/RedWing-Duck/RLT-KF-001-verification): The thesis's Chapter 3 normal form, its derivatives, and the optimal envelope formalized in Lean 4 by Dan Hawkley, with the author's full reproduction of the package.
+
+## Services
+
+- [Kalman filter testing](https://redwing-duck.github.io/filter-testing/): Independent testing of other people's Kalman filters, on a recorded run they already have. One output, one variable swept at a fixed tolerance, the failure boundary bracketed and the failure shape mapped. A sample report, the sweep data, and a replay test are on the page. One pro bono pilot slot is open for a team that can supply a complete intake.
 
 ## Software
 
