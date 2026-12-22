@@ -80,6 +80,13 @@
   .test-marketing{font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:44em;margin:0 0 28px}
   .test-scheduling{font-size:1rem;font-weight:600;line-height:1.6;color:var(--ink);background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:44em;margin:0 0 28px}
 
+  .kicker{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 12px}
+  .ex-fig{margin:6px 0 14px}
+  .ex-fig img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  .ex-fig figcaption{font-size:.9rem;color:var(--ink-2);margin-top:8px;line-height:1.5}
+  .creds{max-width:44em;margin:0 0 34px}
+  .creds ul{margin:10px 0 0;padding-left:1.2em;color:var(--ink-2);line-height:1.65}
+  .creds li{margin-bottom:6px}
   .example{background:var(--bg-raise);border:1px solid var(--line);border-radius:16px;padding:24px 26px;max-width:44em;margin:0 0 34px}
   .example .ex-label{font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 10px}
   .example p{margin:0 0 14px;color:var(--ink-2);line-height:1.6}
@@ -130,6 +137,7 @@
     <main>
       <p style="margin:26px 0 0"><a class="back-link" href="https://redwing-duck.github.io/">← Back to John Holder</a></p>
 
+      <p class="kicker">Independent Kalman Filter Testing · John Holder</p>
       <h1>Can your filter pass both endpoints and still fail in between?</h1>
 
       <p class="test-lede">I test other people's filters the same way my thesis is built. One scalar output, one variable swept, everything else held locked, checked against an independent reference measurement. That is how you find a failure that sits in the middle of a range, the kind endpoint tests can pass right over. This is an independent test only. I do not sell a rebuild, so a clean result is a real result.</p>
@@ -141,7 +149,7 @@
         <p>With the noise's correlation time tau swept at matched variance (lambda = Sigma = v = 1) and an error limit of 0.40:</p>
         <table class="ex-table">
           <thead>
-            <tr><th>tau</th><th>error</th><th>result</th></tr>
+            <tr><th>tau</th><th>Error variance</th><th>result</th></tr>
           </thead>
           <tbody>
             <tr><td>0.1</td><td>0.3651</td><td>pass</td></tr>
@@ -149,12 +157,22 @@
             <tr><td>10</td><td>0.3651</td><td>pass</td></tr>
           </tbody>
         </table>
+        <figure class="ex-fig"><img src="tau-window.png" alt="Graph of the optimal error P against correlation time tau at matched variance. The curve rises over the dashed 0.40 tolerance line between tau 0.146 and 6.854, peaks at 0.50 at tau 1, and falls back below the line on both sides." /><figcaption>The same sweep, drawn. The dashed line is the 0.40 limit; the shaded band is the failure window, (0.146, 6.85).</figcaption></figure>
         <p>Both ends pass. The middle fails, between tau approx 0.146 and tau approx 6.854. A test that only checks the ends of a range would call this filter fine.</p>
       </div>
 
       <div class="test-cols">
         <div class="test-col">
-          <h2>This is what I'll need</h2>
+          <section class="creds">
+        <h2>Research behind the method</h2>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23439074" target="_blank" rel="noopener">Published thesis on Zenodo</a> — the failure-set classification this test applies.</li>
+          <li><a href="https://github.com/RedWing-Duck/Bounded-Failure-Window" target="_blank" rel="noopener">182 documented validation checks</a> in a public verification repository.</li>
+          <li><a href="https://github.com/RedWing-Duck/RLT-KF-001-verification" target="_blank" rel="noopener">The Chapter 3 normal form, its derivatives, and the optimal envelope formalized in Lean 4</a> by Dan Hawkley (RLT-KF-001); I reproduced the full package on my own laptop.</li>
+          <li><a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/" target="_blank" rel="noopener">The classifier as a working application</a>, with worked audits of published filters.</li>
+        </ul>
+      </section>
+      <h2>This is what I'll need</h2>
           <p class="test-col-sub">Three things. Without all three there is no honest test to run.</p>
           <ol class="test-list">
             <li><strong>One shareable sensor log</strong>A recorded run from your system, with the filter running on it. It does not have to be your best run. A normal run is fine, and a run where you already suspect trouble is even better.</li>
@@ -174,7 +192,7 @@
         </div>
       </div>
 
-      <p class="clean-result"><strong>A clean result counts too.</strong> If the sweep shows your filter holds across the range, and your existing procedure already catches what matters, that is a useful result. It means the procedure works, and now you have the plot and the rerun test to show it. I am not looking to find a failure that is not there.</p>
+      <p class="clean-result"><strong>A clean result counts too.</strong> If the sweep shows your filter holds across the range, and your existing procedure already catches what matters, that is a useful result. It confirms that your existing procedure covered the failure conditions examined in this test, and now you have the plot and the rerun test to show it. I am not looking to find a failure that is not there.</p>
 
       <p class="test-scheduling">Scheduling: I run one test at a time, and a start date is agreed after I review a completed intake. I am offering one pro bono pilot test for a team that can supply a complete intake and agrees the results can be published as a case study, named or anonymized. Pricing follows the pilot.</p>
 
@@ -190,11 +208,11 @@
           </div>
           <div class="field">
             <label for="ft-email">Your email</label>
-            <input type="email" id="ft-email" name="email" />
+            <input type="email" id="ft-email" name="email" required />
           </div>
           <div class="field">
             <label for="ft-message">About your filter and the run you have in mind</label>
-            <textarea id="ft-message" name="message"></textarea>
+            <textarea id="ft-message" name="message" required></textarea>
           </div>
           <div class="check">
             <input type="checkbox" id="ft-has" name="has_log_and_limit" />
