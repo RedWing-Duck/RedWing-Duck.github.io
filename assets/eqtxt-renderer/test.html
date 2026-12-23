@@ -90,7 +90,8 @@
     </style>
   </head>
   <body>
-    <p style="margin:8px 0"><a href="https://redwing-duck.github.io/">← Back to John Holder</a></p>
+    <p id="backHome" style="margin:8px 0"><a href="https://redwing-duck.github.io/">← Back to John Holder</a></p>
+    <script>if (window.self !== window.top) { document.getElementById('backHome').style.display = 'none'; }</script>
     <p class="hint">Paste text here (Ctrl+V) — math written as $…$ comes back as editable equations. Ctrl+M starts an equation by hand; Escape leaves it. While you’re inside an equation you see both cursors: the normal caret inside it, where you’re typing, and the little zigzag M badge sitting just outside the equation’s box. No badge means you’re back in plain text. On a phone, tap an equation and your phone’s own keyboard comes up first, just like typing text — tap <strong>Math keyboard</strong> above the field when you want the math symbols keyboard instead.</p>
     <div class="kb-row">
       <button id="kb-toggle" type="button" aria-pressed="false">
