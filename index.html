@@ -643,12 +643,10 @@
     </script>
 
 
-
     <figure class="hero-img">
       <img src="assets/hero.webp" alt="Illustration merging a spiral galaxy and its rotation curve with a sensor signal waveform, in midnight blue and copper" />
     </figure>
 
-    
 
     <div class="facts" aria-label="Quick facts">
       <div class="fact"><div class="n">2</div><div class="l">Research papers - Kalman failure sets &amp; galaxy rotation</div></div>
@@ -1092,7 +1090,28 @@
   <section id="projects" aria-labelledby="projects-h">
     <div class="sec-head"><span class="no">03</span><h2 id="projects-h">Quest Log</h2><p>Tools and companies being built alongside the research - each one grows out of a problem the research ran into. The research above stays plainly written; the game words live down here, as labels.</p></div>
 
-    <section class="eqtxt-demo" id="eqtxt-demo" aria-labelledby="eqtxt-demo-h">
+    
+
+
+      <article class="proj q-tool reveal">
+      <div class="side">
+        <p class="px-label on-dark">Crafted tool · Inventory</p>
+        <div class="name">EQtxt</div>
+        <div class="kind">Open-source software</div>
+        <span class="status found">Completed · v0.2.1</span>
+      </div>
+      <div class="body">
+        <p><strong>A math-first equation editor.</strong> EQtxt exists because math is genuinely hard to put into a chat box or a document without it falling apart. It is free and open source under the AGPLv3 license, with a commercial license available, and it is now at <strong>version 0.2.1, released and public on GitHub</strong>. It handles LaTeX and OMML (Word math), and keeps equations at PDF-level placement <em>while staying editable</em>. Direct LibreOffice and StarMath import is not available yet. The live demo below runs the real thing — paste text with $…$ math into the blank field and watch it render, or press Ctrl+M to start an equation by hand.</p>
+        <p>EQtxt ships as four working pieces:</p>
+        <ul class="eqtxt-pieces">
+          <li><strong>Renderer core.</strong> The drop-in at the heart of it all: drop it into any input window and pasted text with $…$ becomes editable equations in place. This is what the demo below runs.</li>
+          <li><strong>Browser extension.</strong> An MV3 extension that adds an EQtxt button beside chat inputs, so the renderer is there where you actually write math.</li>
+          <li><strong>Website harness.</strong> A basic page for chatting with an AI in plain LaTeX in normal sentences — no special formatting gymnastics — with a connector for your own local model or API.</li>
+          <li><strong>Desktop document editor.</strong> A notepad-style desktop editor for Windows and Linux. Opens Word, Markdown, and Typst files with supported equations kept editable, and saves back to all three plus plain text, with PDF through the print dialog. A real Linux .deb is built, and the Windows build is built and tested.</li>
+        </ul>
+        <p>The code is <strong>public on GitHub</strong> as of the v0.1.0 release; the current release is v0.2.1.</p>
+        <div class="spec"><span class="chip">LaTeX</span><span class="chip">OMML (Word math)</span><span class="chip">Office Math subset</span><span class="chip">Markdown &amp; Typst editor</span><span class="chip">Linux .deb built</span><span class="chip">AGPLv3 license</span><span class="chip">Free &amp; open source</span></div>
+        <section class="eqtxt-demo" id="eqtxt-demo" aria-labelledby="eqtxt-demo-h">
       <div>
         <p class="px-label on-dark">Live demo · Try it now</p>
         <h2 id="eqtxt-demo-h">EQtxt Demo</h2>
@@ -1109,9 +1128,7 @@
         <p class="eqtxt-demo-open"><a href="assets/eqtxt-renderer/test.html" target="_blank" rel="noopener">Open the demo field on its own page →</a></p>
       </div>
     </section>
-    <p class="eqtxt-site-btn-row"><a class="eqtxt-site-btn" href="https://redwing-duck.github.io/eqtxt/" target="_blank" rel="noopener">EQtxt Product Website</a></p>
-
-    <script>
+        <script>
       // Size the demo window to the white box, with no wasted room under
       // it. Wide screens: CSS stretches the frame to fill the window and
       // the field inside flexes to fill the frame, so nothing is left
@@ -1156,25 +1173,6 @@
         window.addEventListener("resize", fit);
       })();
     </script>
-
-      <article class="proj q-tool reveal">
-      <div class="side">
-        <p class="px-label on-dark">Crafted tool · Inventory</p>
-        <div class="name">EQtxt</div>
-        <div class="kind">Open-source software</div>
-        <span class="status dev">v0.2.1 · Released</span>
-      </div>
-      <div class="body">
-        <p><strong>A math-first equation editor.</strong> EQtxt exists because math is genuinely hard to put into a chat box or a document without it falling apart. It is free and open source under the AGPLv3 license, with a commercial license available, and it is now at <strong>version 0.2.1, released and public on GitHub</strong>. It handles LaTeX and OMML (Word math), and keeps equations at PDF-level placement <em>while staying editable</em>. Direct LibreOffice and StarMath import is not available yet. The live demo near the top of this page runs the real thing — paste text with $…$ math into the blank field and watch it render, or press Ctrl+M to start an equation by hand.</p>
-        <p>EQtxt ships as four working pieces:</p>
-        <ul class="eqtxt-pieces">
-          <li><strong>Renderer core.</strong> The drop-in at the heart of it all: drop it into any input window and pasted text with $…$ becomes editable equations in place. This is what the demo above runs.</li>
-          <li><strong>Browser extension.</strong> An MV3 extension that adds an EQtxt button beside chat inputs, so the renderer is there where you actually write math.</li>
-          <li><strong>Website harness.</strong> A basic page for chatting with an AI in plain LaTeX in normal sentences — no special formatting gymnastics — with a connector for your own local model or API.</li>
-          <li><strong>Desktop document editor.</strong> A notepad-style desktop editor for Windows and Linux. Opens Word, Markdown, and Typst files with supported equations kept editable, and saves back to all three plus plain text, with PDF through the print dialog. A real Linux .deb is built, and the Windows build is built and tested.</li>
-        </ul>
-        <p>The code is <strong>public on GitHub</strong> as of the v0.1.0 release; the current release is v0.2.1.</p>
-        <div class="spec"><span class="chip">LaTeX</span><span class="chip">OMML (Word math)</span><span class="chip">Office Math subset</span><span class="chip">Markdown &amp; Typst editor</span><span class="chip">Linux .deb built</span><span class="chip">AGPLv3 license</span><span class="chip">Free &amp; open source</span></div>
         <p class="eqtxt-kofi"><a href="https://github.com/RedWing-Duck/eqtxt" target="_blank" rel="noopener">EQtxt on GitHub →</a> · <a href="https://redwing-duck.github.io/eqtxt/" target="_blank" rel="noopener">EQtxt product page →</a></p>
         <p class="eqtxt-kofi"><a href="https://ko-fi.com/redwingedduck" target="_blank" rel="noopener">Support on Ko-fi →</a></p>
       </div>
