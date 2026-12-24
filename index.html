@@ -533,6 +533,17 @@
     .topnav .spacer{display:none}
     .topnav a{padding:6px 9px;font-size:.83rem}
   }
+  .hero-pitch{font-size:clamp(1.02rem,2vw,1.18rem);line-height:1.55;color:var(--ink-2);margin:0 0 18px;max-width:38em}
+  /* Full-width hero and research on desktop (preview approved Dec 24, 2026) */
+  @media (min-width:1024px){
+    body{overflow-x:clip}
+    .hero .wrap{max-width:none}
+    .hero-grid{grid-template-columns:1fr}
+    .hero .lede,.hero .hero-pitch,.hero .question{max-width:none}
+    #research{width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:20px;padding-right:20px}
+    #research .feature{grid-template-columns:1fr}
+    #research .feature p,#research .galaxy-intro p{max-width:none}
+  }
 </style>
 <link rel="stylesheet" href="assets/mathlive-host/mathlive-static.css" />
 </head>
@@ -559,50 +570,19 @@
       <div>
         <p class="place"><span>John Holder</span><span>Melrose, Florida</span><span>Independent researcher</span><span>IT, 11 years</span></p>
         <h1 class="hero-title">I take equations apart term by term: first a Kalman filter, then a galaxy.</h1>
-        <p class="lede">Independent researcher in Melrose, Florida. My thesis mapped the <strong>failure-set shapes</strong> in stationary linear Kalman filters: 95 pages, published on Zenodo. The same method then went to galaxy rotation curves. Now I am building <strong>EQtxt</strong> and <strong>Retroment Gaming</strong>, and sitting with what the galaxy tests actually said. Underneath all of it is one question: <strong>how precise can you actually be?</strong></p>
+        <p class="lede">Independent researcher in Melrose, Florida. My thesis mapped the <strong>failure-set shapes</strong> in stationary linear Kalman filters: 92 pages, published on Zenodo. The same method then went to galaxy rotation curves. Now I am building <strong>EQtxt</strong> and <strong>Retroment Gaming</strong>, and sitting with what the galaxy tests actually said. Underneath all of it is one question: <strong>how precise can you actually be?</strong></p>
+        <p class="hero-pitch">Independent Kalman filter testing for engineering teams, and independent research. Send a log and a limit, get back where your filter holds, where it breaks, and the files to check my work.</p>
         <div class="question">
           <p>“We can never be 100% precise. There is a bounded failure window in every formula: inherent randomness coded into reality prevents perfection. Both soothing and scary.”</p>
           <cite>- FROM “WHY I’M DOING WHAT I’M DOING,” NOV 2026</cite>
         </div>
         <div class="hero-links">
-          <a class="btn primary" href="#research">Read the research</a>
-          <a class="btn" href="#projects">Project roadmap</a>
-          <a class="btn" href="#connect">Find me online (Socials)</a>
+          <a class="btn primary" href="#testing">Test my filter</a>
+          <a class="btn" href="#research">Read the research</a>
           <a class="btn" href="https://www.linkedin.com/in/johnholder46" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
 
-      <aside class="now-card" id="now" aria-label="Where things stand right now">
-        <h2>Where things stand</h2>
-        <p class="asof">Snapshot · December 2026</p>
-        <ul class="now-list">
-          <li>
-            <span class="tag live">Published</span>
-            <span class="t">Galaxy rotation - published on Zenodo</span>
-            <span class="d">Published December 9, 2026: Galaxy Rotation Curves and Their Extensions, 72 pages, 138 tests, on Zenodo (DOI <a href="https://doi.org/10.5281/zenodo.25019350" target="_blank" rel="noopener">10.5281/zenodo.25019350</a>), with an article version linked from the research section below. The next round's question is already set: the dark-matter cloud equation against the teleparallel, a₀ alternative. Both branches are laid out in the research section below.</span>
-          </li>
-          <li>
-            <span class="tag live">Independently verified</span>
-            <span class="t">Kalman thesis - Chapter 3, verified in Lean</span>
-            <span class="d">Dan Hawkley's Lean verification reached the crux of the thesis on December 23: Lemma 7.6a is proved in both its printed form and the form Theorem 7.6 uses, with 20 of 20 replay stages passing, 21 Lean-verified statements, and 10 counterexample refutations. I answered his eleven author questions the same night. Next we go back to the foundation, the KF-R09 stochastic derivation, then finish Theorem 7.6 on top of it. The SDK/RV integration comes last. Theorem 7.6 as a whole is not yet fully proven.</span>
-          </li>
-          <li>
-            <span class="tag live">Outreach, my move</span>
-            <span class="t">Kalman failure-set application</span>
-            <span class="d">This is the part where I try to get it in front of people who might actually use it, or tell me where it's wrong. Researchers whose filters I've run through it, people who build this stuff, and engineers with real sensor data coming in. Lemma 7.6a is still the crux of it for me, so that's the piece I keep pointing people at. <a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/" target="_blank" rel="noopener">Classification showcase</a></span>
-          </li>
-          <li>
-            <span class="tag writing">Where my hours go</span>
-            <span class="t">EQtxt - v0.2.1, released</span>
-            <span class="d">The math-first equation editor is at version 0.2.1 and released: the renderer core, browser extension, website harness, and desktop editor are all working pieces, and a Linux .deb is built. Try the live demo right below. The code is public on GitHub now.</span>
-          </li>
-          <li>
-            <span class="tag writing">Founding</span>
-            <span class="t">Retroment Gaming</span>
-            <span class="d">My indie game &amp; software company: offline-first, sharable games where the algorithm is the asset. Small on purpose, built in the open.</span>
-          </li>
-        </ul>
-      </aside>
     </div>
 
     <!-- Host for the EQtxt demo's math keyboard: MathLive (same version the
@@ -662,104 +642,19 @@
       })();
     </script>
 
-    <section class="eqtxt-demo" id="eqtxt-demo" aria-labelledby="eqtxt-demo-h">
-      <div>
-        <p class="px-label on-dark">Live demo · Try it now</p>
-        <h2 id="eqtxt-demo-h">EQtxt Demo</h2>
-        <p class="eqtxt-demo-intro">This is <strong>EQtxt’s renderer itself</strong> — the drop-in core, running live on this page. The field starts blank. Try it:</p>
-        <ol class="eqtxt-demo-steps">
-          <li><strong>Paste text with math in it.</strong> Write the math as <code>$…$</code> — for example, paste <code>The error is $P = \frac{2C}{B + \sqrt{B^2 + 4AC}}$ here.</code> — and EQtxt turns it into an editable equation right in the field, in place.</li>
-          <li><strong>Start an equation by hand.</strong> Press <code>Ctrl+M</code>, type your math, and press <code>Escape</code> to step back out into the text.</li>
-          <li><strong>Click any equation to edit it.</strong> It stays live and editable — that is the whole point of EQtxt. While you’re inside one, both cursors show: the normal caret inside the equation, where you’re typing, and a small badge with just the zigzag M parked just outside the equation’s box. When the badge disappears, you’re back in plain text. On a phone, tap an equation instead: your phone’s own keyboard comes up first, just like typing text. For symbols, tap the <strong>Math keyboard</strong> button above the field to switch to the on-screen math keyboard at the bottom of the screen — tap it again to switch back.</li>
-        </ol>
-        <p class="eqtxt-demo-note">It runs entirely in your browser. Nothing you type or paste is sent anywhere, and nothing is saved when you leave the page.</p>
-      </div>
-      <div class="eqtxt-demo-side">
-        <iframe class="eqtxt-demo-frame" src="assets/eqtxt-renderer/test.html" title="EQtxt demo — blank field, paste text with $…$ math to render editable equations"></iframe>
-        <p class="eqtxt-demo-open"><a href="assets/eqtxt-renderer/test.html" target="_blank" rel="noopener">Open the demo field on its own page →</a></p>
-      </div>
-    </section>
-    <p class="eqtxt-site-btn-row"><a class="eqtxt-site-btn" href="https://redwing-duck.github.io/eqtxt/" target="_blank" rel="noopener">EQtxt Product Website</a></p>
 
-    <script>
-      // Size the demo window to the white box, with no wasted room under
-      // it. Wide screens: CSS stretches the frame to fill the window and
-      // the field inside flexes to fill the frame, so nothing is left
-      // under the box. Narrow screens: this script sets the frame to the
-      // field document's exact height — probing at a small height first,
-      // so the document reports its natural content height rather than
-      // the stretched one — and keeps it there as the field grows or the
-      // layout reflows.
-      (function () {
-        var frame = document.querySelector(".eqtxt-demo-frame");
-        if (!frame) return;
-        var wide = window.matchMedia("(min-width: 860px)");
-        var observer = null;
-
-        function fit() {
-          if (wide.matches) {
-            frame.style.height = "";
-            if (observer) { observer.disconnect(); observer = null; }
-            return;
-          }
-          var doc = null;
-          try { doc = frame.contentDocument; } catch (err) { /* no-op */ }
-          if (!doc || !doc.body) return;
-          frame.style.height = "50px";
-          var h = Math.ceil(doc.body.getBoundingClientRect().height);
-          if (h > 0) frame.style.height = h + "px";
-          if (observer) observer.disconnect();
-          observer = null;
-          if (window.ResizeObserver) {
-            observer = new ResizeObserver(fit);
-            observer.observe(doc.body);
-          }
-        }
-
-        frame.addEventListener("load", fit);
-        try {
-          if (frame.contentDocument &&
-              frame.contentDocument.readyState === "complete") fit();
-        } catch (err) { /* no-op */ }
-        if (wide.addEventListener) wide.addEventListener("change", fit);
-        else if (wide.addListener) wide.addListener(fit);
-        window.addEventListener("resize", fit);
-      })();
-    </script>
-
-    <div class="level-select" aria-label="Level select: quick jumps to each section">
-      <span class="ls-title" aria-hidden="true">Level Select</span>
-      <a href="#research">1-1 Research</a>
-      <a href="/filter-testing/">1-2 Testing</a>
-      <a href="#projects">1-3 Quest Log</a>
-      <a href="#writing">1-4 Writing</a>
-      <a href="#background">1-5 Background</a>
-    </div>
 
     <figure class="hero-img">
       <img src="assets/hero.webp" alt="Illustration merging a spiral galaxy and its rotation curve with a sensor signal waveform, in midnight blue and copper" />
     </figure>
 
-    <div class="roots">
-      <article class="root-card">
-        <p class="rk">Before all this</p>
-        <h2>The teacher who believed in me</h2>
-        <p>In sixth grade I was getting a <strong>C in math</strong> - and my teacher went to bat for me to <strong>skip a grade in it anyway</strong>. She could tell the grade wasn’t the problem. I was bored. I think about that a lot, honestly. Somebody looked at a kid coasting through her class and saw the kid underneath the report card instead.</p>
-        <p>Thank you for believing in me. A lot of what’s on this page traces back to that.</p>
-      </article>
-      <article class="root-card">
-        <p class="rk">The other education</p>
-        <h2>Gamer since I could sit up</h2>
-        <p>I’ve been playing video games since I could sit up - <strong>still in diapers, playing Mario</strong>. Pokémon Yellow for my sixth birthday. Age of Empires 1 quietly carrying me through elementary school social studies. I later attempted <strong>nine months of Full Sail University for Graphic Arts</strong> before I had to drop out - life had other plans, and the degree never happened.</p>
-        <p>So I’m doing it the other way: using a whole life’s experience - the games, the classrooms, the day jobs - to try and make games I know gamers like me will enjoy.</p>
-      </article>
-    </div>
+    
 
     <div class="facts" aria-label="Quick facts">
       <div class="fact"><div class="n">2</div><div class="l">Research papers - Kalman failure sets &amp; galaxy rotation</div></div>
       <div class="fact"><div class="n">320</div><div class="l">Validation checks &amp; tests run across both papers (182 + 138)</div></div>
       <div class="fact"><div class="n">11 yrs</div><div class="l">In IT - service desk to Level 2 across 30+ sites</div></div>
-      <div class="fact"><div class="n">~100,000</div><div class="l">Hours spent playing videogames &amp; messing with computers / technology - a lifetime estimate</div></div>
+      <div class="fact"><div class="n">Life-long</div><div class="l">Technology and gaming experience</div></div>
     </div>
   </div>
 </header>
@@ -773,9 +668,9 @@
     <article class="feature thesis-feature reveal">
       <div>
         <h3>Mapping when a sensor fails: failure sets for Kalman filters</h3>
-        <p class="sub">THESIS · ZENODO · OCT 2026 · 95 PAGES</p>
+        <p class="sub">THESIS · ZENODO · OCT 2026 · 92 PAGES</p>
         <p>A Kalman filter is only as good as its model of the world. When the real system drifts from that model, the filter’s error doesn’t grow smoothly: it fails inside <strong>specific, classifiable regions</strong> of the parameter space. My thesis derives a precision-gated equation for scalar, stationary, linear Ornstein–Uhlenbeck filters under a fixed error-variance tolerance, and classifies exactly where the failure set (the set of parameters where the loss exceeds the limit, <em>F = {θ : L(θ) &gt; L<sub>max</sub>}</em>) takes each of four shapes. The rarest of them - the <strong>bounded window</strong>, which the optimal filter produces only for correlated noise at matched variance - gets its own figure behind the toggle below, equation and sweep side by side, with the precision version (§6.1) underneath it for contrast.</p>
-        <p style="font-size:.95rem"><a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/#correlated-noise" target="_blank" rel="noopener"><strong>Start here: the bounded failure window</strong></a> <span style="color:var(--ink-3)">· Thesis version: Final-1, the original edition (95 pages, Oct 2026), Zenodo, DOI 10.5281/zenodo.23439075. The concept DOI below resolves to the latest version, Final-1.1.</span></p>
+        <p style="font-size:.95rem"><a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/#correlated-noise" target="_blank" rel="noopener"><strong>Start here: the bounded failure window</strong></a> <span style="color:var(--ink-3)">· Thesis version: Final-1.1, the current edition (92 pages, Oct 2026), Zenodo, DOI 10.5281/zenodo.23439074.</span></p>
         <p>The work went through <strong>182 validation checks</strong> - 37 failed on the first pass and were diagnosed rather than buried, and 23 of 24 re-checks passed. The <a href="https://github.com/RedWing-Duck/Bounded-Failure-Window" target="_blank" rel="noopener">verification repository</a> is public, because a claim about failure should itself be checkable. The classification is also a working tool: the <a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/" target="_blank" rel="noopener">classification showcase</a> runs it on published filters, three third-party audits and five reference checks, plus an application to a published study, and on the thesis’s own §6.</p>
         <p style="font-size:.8rem;color:var(--ink-3)">First test, Sep 2026: the <a href="https://github.com/RedWing-Duck/precision-gated-relay" target="_blank" rel="noopener">precision-gated relay</a> — hunting the bounded window in a relay, mistuned Kalman filters, and a GRU gate, before the thesis.</p>
         <p style="font-size:.8rem;color:var(--ink-3)">Sensor fusion: what happens when a camera fails silently? <a href="https://github.com/RedWing-Duck/AF-BB" target="_blank" rel="noopener">AF-BB</a> — the pre-registered testbed: agreement fusion, black-box sensors, and the frozen arbiter.</p>
@@ -1161,11 +1056,108 @@
     </article>
   </section>
 
+  <aside class="now-card" id="now" aria-label="Where things stand right now">
+        <h2>Where things stand</h2>
+        <p class="asof">Snapshot · December 2026</p>
+        <ul class="now-list">
+          <li>
+            <span class="tag live">Published</span>
+            <span class="t">Galaxy rotation - published on Zenodo</span>
+            <span class="d">Published December 9, 2026: Galaxy Rotation Curves and Their Extensions, 72 pages, 138 tests, on Zenodo (DOI <a href="https://doi.org/10.5281/zenodo.25019350" target="_blank" rel="noopener">10.5281/zenodo.25019350</a>), with an article version linked from the research section below. The next round's question is already set: the dark-matter cloud equation against the teleparallel, a₀ alternative. Both branches are laid out in the research section below.</span>
+          </li>
+          <li>
+            <span class="tag live">Independently verified</span>
+            <span class="t">Kalman thesis - Chapter 3, verified in Lean</span>
+            <span class="d">Dan Hawkley's Lean verification reached the crux of the thesis on December 23: Lemma 7.6a is proved in both its printed form and the form Theorem 7.6 uses, with 20 of 20 replay stages passing, 21 Lean-verified statements, and 10 counterexample refutations. I answered his eleven author questions the same night. Next we go back to the foundation, the KF-R09 stochastic derivation, then finish Theorem 7.6 on top of it. The SDK/RV integration comes last. Theorem 7.6 as a whole is not yet fully proven.</span>
+          </li>
+          <li>
+            <span class="tag live">Outreach, my move</span>
+            <span class="t">Kalman failure-set application</span>
+            <span class="d">This is the part where I try to get it in front of people who might actually use it, or tell me where it's wrong. Researchers whose filters I've run through it, people who build this stuff, and engineers with real sensor data coming in. Lemma 7.6a is still the crux of it for me, so that's the piece I keep pointing people at. <a href="https://redwing-duck.github.io/KF-Classification-Application/showcase/" target="_blank" rel="noopener">Classification showcase</a></span>
+          </li>
+          <li>
+            <span class="tag writing">Where my hours go</span>
+            <span class="t">EQtxt - v0.2.1, released</span>
+            <span class="d">The math-first equation editor is at version 0.2.1 and released: the renderer core, browser extension, website harness, and desktop editor are all working pieces, and a Linux .deb is built. Try the live demo right below. The code is public on GitHub now.</span>
+          </li>
+          <li>
+            <span class="tag writing">Founding</span>
+            <span class="t">Retroment Gaming</span>
+            <span class="d">My indie game &amp; software company: offline-first, sharable games where the algorithm is the asset. Small on purpose, built in the open.</span>
+          </li>
+        </ul>
+      </aside>
+
   <!-- PROJECTS -->
   <section id="projects" aria-labelledby="projects-h">
     <div class="sec-head"><span class="no">03</span><h2 id="projects-h">Quest Log</h2><p>Tools and companies being built alongside the research - each one grows out of a problem the research ran into. The research above stays plainly written; the game words live down here, as labels.</p></div>
 
-    <article class="proj q-tool reveal">
+    <section class="eqtxt-demo" id="eqtxt-demo" aria-labelledby="eqtxt-demo-h">
+      <div>
+        <p class="px-label on-dark">Live demo · Try it now</p>
+        <h2 id="eqtxt-demo-h">EQtxt Demo</h2>
+        <p class="eqtxt-demo-intro">This is <strong>EQtxt’s renderer itself</strong> — the drop-in core, running live on this page. The field starts blank. Try it:</p>
+        <ol class="eqtxt-demo-steps">
+          <li><strong>Paste text with math in it.</strong> Write the math as <code>$…$</code> — for example, paste <code>The error is $P = \frac{2C}{B + \sqrt{B^2 + 4AC}}$ here.</code> — and EQtxt turns it into an editable equation right in the field, in place.</li>
+          <li><strong>Start an equation by hand.</strong> Press <code>Ctrl+M</code>, type your math, and press <code>Escape</code> to step back out into the text.</li>
+          <li><strong>Click any equation to edit it.</strong> It stays live and editable — that is the whole point of EQtxt. While you’re inside one, both cursors show: the normal caret inside the equation, where you’re typing, and a small badge with just the zigzag M parked just outside the equation’s box. When the badge disappears, you’re back in plain text. On a phone, tap an equation instead: your phone’s own keyboard comes up first, just like typing text. For symbols, tap the <strong>Math keyboard</strong> button above the field to switch to the on-screen math keyboard at the bottom of the screen — tap it again to switch back.</li>
+        </ol>
+        <p class="eqtxt-demo-note">It runs entirely in your browser. Nothing you type or paste is sent anywhere, and nothing is saved when you leave the page.</p>
+      </div>
+      <div class="eqtxt-demo-side">
+        <iframe class="eqtxt-demo-frame" src="assets/eqtxt-renderer/test.html" title="EQtxt demo — blank field, paste text with $…$ math to render editable equations"></iframe>
+        <p class="eqtxt-demo-open"><a href="assets/eqtxt-renderer/test.html" target="_blank" rel="noopener">Open the demo field on its own page →</a></p>
+      </div>
+    </section>
+    <p class="eqtxt-site-btn-row"><a class="eqtxt-site-btn" href="https://redwing-duck.github.io/eqtxt/" target="_blank" rel="noopener">EQtxt Product Website</a></p>
+
+    <script>
+      // Size the demo window to the white box, with no wasted room under
+      // it. Wide screens: CSS stretches the frame to fill the window and
+      // the field inside flexes to fill the frame, so nothing is left
+      // under the box. Narrow screens: this script sets the frame to the
+      // field document's exact height — probing at a small height first,
+      // so the document reports its natural content height rather than
+      // the stretched one — and keeps it there as the field grows or the
+      // layout reflows.
+      (function () {
+        var frame = document.querySelector(".eqtxt-demo-frame");
+        if (!frame) return;
+        var wide = window.matchMedia("(min-width: 860px)");
+        var observer = null;
+
+        function fit() {
+          if (wide.matches) {
+            frame.style.height = "";
+            if (observer) { observer.disconnect(); observer = null; }
+            return;
+          }
+          var doc = null;
+          try { doc = frame.contentDocument; } catch (err) { /* no-op */ }
+          if (!doc || !doc.body) return;
+          frame.style.height = "50px";
+          var h = Math.ceil(doc.body.getBoundingClientRect().height);
+          if (h > 0) frame.style.height = h + "px";
+          if (observer) observer.disconnect();
+          observer = null;
+          if (window.ResizeObserver) {
+            observer = new ResizeObserver(fit);
+            observer.observe(doc.body);
+          }
+        }
+
+        frame.addEventListener("load", fit);
+        try {
+          if (frame.contentDocument &&
+              frame.contentDocument.readyState === "complete") fit();
+        } catch (err) { /* no-op */ }
+        if (wide.addEventListener) wide.addEventListener("change", fit);
+        else if (wide.addListener) wide.addListener(fit);
+        window.addEventListener("resize", fit);
+      })();
+    </script>
+
+      <article class="proj q-tool reveal">
       <div class="side">
         <p class="px-label on-dark">Crafted tool · Inventory</p>
         <div class="name">EQtxt</div>
@@ -1262,6 +1254,21 @@
       </a></li>
     </ul>
   </section>
+
+  <div class="roots">
+      <article class="root-card">
+        <p class="rk">Before all this</p>
+        <h2>The teacher who believed in me</h2>
+        <p>In sixth grade I was getting a <strong>C in math</strong> - and my teacher went to bat for me to <strong>skip a grade in it anyway</strong>. She could tell the grade wasn’t the problem. I was bored. I think about that a lot, honestly. Somebody looked at a kid coasting through her class and saw the kid underneath the report card instead.</p>
+        <p>Thank you for believing in me. A lot of what’s on this page traces back to that.</p>
+      </article>
+      <article class="root-card">
+        <p class="rk">The other education</p>
+        <h2>Gamer since I could sit up</h2>
+        <p>I’ve been playing video games since I could sit up - <strong>still in diapers, playing Mario</strong>. Pokémon Yellow for my sixth birthday. Age of Empires 1 quietly carrying me through elementary school social studies. I later attempted <strong>nine months of Full Sail University for Graphic Arts</strong> before I had to drop out - life had other plans, and the degree never happened.</p>
+        <p>So I’m doing it the other way: using a whole life’s experience - the games, the classrooms, the day jobs - to try and make games I know gamers like me will enjoy.</p>
+      </article>
+    </div>
 
   <!-- BACKGROUND -->
   <section id="background" aria-labelledby="background-h">
