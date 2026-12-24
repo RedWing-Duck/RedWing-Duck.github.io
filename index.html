@@ -584,7 +584,7 @@
           <li>
             <span class="tag live">Independently verified</span>
             <span class="t">Kalman thesis - Chapter 3, verified in Lean</span>
-            <span class="d">Dan Hawkley, through Reading Level Test, is formalizing my thesis in Lean 4, ground up. The Chapter 3 normal form is complete and signed off, and the derivatives of the normal form and the optimal envelope followed it: 57 registered statements proved, 22 deliberately altered statements refuted as controls, and 20,000 exact rational tests. I reviewed the registered statements against the thesis and signed off on the author reading, and I reproduced the full package on my own laptop: all 26 steps passed at the pinned commit. The <a href="https://rlt-fro.now/RLT-KF-001/" target="_blank" rel="noopener">evidence</a> and <a href="https://github.com/RedWing-Duck/RLT-KF-001-verification" target="_blank" rel="noopener">my verification record</a> are both public. An external audit by Noah Cohen is registered separately from the formalization. Next in the agreed order is the tau relation in section 6.2, then Lemma 7.6a. Proposition 3.1 stands as a premise, and no claim about a physical system follows from the algebra alone.</span>
+            <span class="d">Dan Hawkley's Lean verification reached the crux of the thesis on December 23: Lemma 7.6a is proved in both its printed form and the form Theorem 7.6 uses, with 20 of 20 replay stages passing, 21 Lean-verified statements, and 10 counterexample refutations. I answered his eleven author questions the same night. Next we go back to the foundation, the KF-R09 stochastic derivation, then finish Theorem 7.6 on top of it. The SDK/RV integration comes last. Theorem 7.6 as a whole is not yet fully proven.</span>
           </li>
           <li>
             <span class="tag live">Outreach, my move</span>
@@ -1226,10 +1226,10 @@
         <p class="px-label">Side quest · In progress</p>
         <div class="name">The thesis, checked in Lean</div>
         <div class="kind">Formal verification · with Dan Hawkley, Reading Level Test</div>
-        <span class="status dev">Derivatives · Signed off</span>
+        <span class="status dev">Lemma 7.6a · Proved</span>
       </div>
       <div class="body">
-        <p>The Kalman thesis is being rebuilt as machine-checked proofs. Dan Hawkley, through Reading Level Test, is formalizing it in Lean 4, ground up: the Chapter 3 normal form first, then its derivatives and the optimal envelope, then the tau relation in section 6.2, then Lemma 7.6a. The normal form is complete and signed off, and the derivatives piece has followed it and been signed off on my author reading: 57 registered statements proved, 22 altered statements refuted as controls, 20,000 exact rational tests, and a full reproduction on my own laptop, all 26 steps passing at the pinned commit. The evidence and my verification record are both public, and an external audit by Noah Cohen is registered separately. Proposition 3.1 stands as a premise while its own derivation gets its separate look later.</p>
+        <p>Dan Hawkley formalized Lemma 7.6a in Lean, both the printed version and the version Theorem 7.6 needs: 20/20 replay stages, 21 verified statements, 10 refuted alterations, checked through Lean, OxiLean and Nanoda. One real finding: the garbling randomization has to be independent of the pair jointly, not just of each part separately. My eleven author answers are sent. Order from here: KF-R09 derivation first, then Theorem 7.6 finished fully proven, SDK/RV last.</p>
         <p class="eqtxt-kofi"><a href="https://rlt-fro.now/RLT-KF-001/" target="_blank" rel="noopener">Dan's evidence page →</a> · <a href="https://github.com/RedWing-Duck/RLT-KF-001-verification" target="_blank" rel="noopener">The verification repo →</a></p>
       </div>
     </article>
